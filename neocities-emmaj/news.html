@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- split news items into days!! -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Doikayt News</title>
+        <link id="favicon" rel="icon" type="image/png">
+        <link rel="stylesheet" href="kelp.css">
+        <script async type="module" src="kelp.js"></script>
+        <script src="fuse.js"></script>
+    </head>
+    <body style="display: none">
+    
+    
+        <canvas id="identicon" width="100" height="100" style="display: none"></canvas>
+
+        <script src="jdenticon.min.js">
+        </script>
+        <script>
+            jdenticon.configure({saturation: {color: 1, grayscale: 1}, lightness: {color: [.6, 1], grayscale: [.6, 1]}});
+            jdenticon.updateCanvas("#identicon", Math.random());
+            favicon.href = identicon.toDataURL('image/png');
+        </script>
+        
+        
+        <form role="search" onsubmit="return false" class="flex justify-between gap-2xs">
+            <kelp-disclosure is-dropdown>
+              <button id="sources-button" type="button" tabindex="1">Sources</button>
+              <ul id="selection-container">
+                <kelp-select-all id="ssa-container" target="#disclosed-sources input[type='checkbox']">
+                  <label for="super-select-all">
+                    <span style="padding-right: .5em;">Select All</span><input type="checkbox" role="switch" id="super-select-all"/>
+                  </label>
+                </kelp-select-all>
+                <div id="disclosed-sources"></div>
+              </ul>
+            </kelp-disclosure>
+            <input type="text" id="searchbar" class="inline-block" name="q" autocomplete="off" tabindex="2" />
+            <button id="submit_button" class="inline-block" tabindex="3">Go</button>
+        </form>
+        <button id="about" tabindex = "4" onclick="alert(`This is an aggregator of independent social-just-focused and leftist news sources. It doesn't collect any of your data or fingerprint you (but is safest with a VPN or Tor). The plurality of sources are from the US, but it's getting increasingly international -- please let me know if you have any reccomendations of news sources for me to add, ideally based in the Global South. Also, let me know if you find errors!
+        
+My email address is eknisbac@oberlin.edu.
+
+〝Doikayt〞is a Yiddish word that means here-ness and represents fighting for social justice locally to create international ripples (it's also synonymous with Anti-zionism) Please use what you learn on this source to get involved in the above. Also, do horizontal reading! Like all media, a lot of this shit won't be fully accurate and can often be better understood in the context of sources with more varied viewpoints <3`)">About/Privacy</button>
+        <main>
+            <section> 
+              <div id="search-content" class="flex justify-center direction-row wrap gap-l">
+                <!--skeletonsss-->
+              </div>
+            </section>
+        </main>
+        <footer>
+            <p style="padding: 1em; font-weight: bold; margin: 0;">
+                Copyright 2026 Emma Knisbacher. Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL 4(+)</a> with the caveat that all reproductions and redistributions of this software may not advocate for, support, or be used to advance (racial) capitalism, imperialism, authoritarianism, or any other forms of bigotry. This clause must be included in the licenses of any reproductions or redistributions of this software. Gitub Source Code <a href="https://github.com/emmajune/doikayt-news">here.</a>
+            </p>
+            <nav class="flex justify-center">
+                <button id="prev_btn" style="border-radius: 0;" onclick="lastPage()" disabled>Back</button>
+                <span id="page_badge" class="badge outline" style="font-size: 1em; border-radius: 0; font-style: italic" aria-description="Page Number">Page 1</span>
+                <button id="next_btn" style="border-radius: 0;" onclick="nextPage()">Next</button>
+            </nav>
+        </footer>
+        <style>
+            #sources-button {
+                margin-right: .5em;
+            }
+            #selection-container {
+              background-color: rgba(255, 255, 255, 0.97);
+              overflow: scroll;
+              height: 80vh;
+            }
+            #ssa-container {
+                margin-bottom: -1em;
+                margin-left: 1em;
+                margin-top: .5em;
+                padding: 0;
+            }
+            form {
+                width: calc(100vmin - 10px);
+                margin: 0;
+                margin-left: 5px;
+                margin-top: 8px;
+                padding: 0;
+                position: sticky;
+                top: 5px;
+            }
+            #searchbar {
+              /* width: min(20ch, 90vw);  */
+              background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAACzAAAAswBfxuVbgAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAHsSURBVEiJrdW7j01RFAbw375EwzQukZiCYiReMcZ4FaNAgkSr0Gk0olEqkEgkdDr+ARGNbtSEZhIjErmChIjCOwjimZnZinOv7Htmn3vuFStZydk737e+s9bae+0QY1S2EELARmzHNmzGS9zteIzxyzxizmKMXY4R3EHs4Z9wpMzNeRq4gRP4VhM89RsY7iUQOiUKIZzB2TQ53MY0HmAltmA3liW4pxiNMX6vLBHG8Dv5s+fYk02ZJq6WMrlYWSIsav9hB/wIQ7W15VTCmcVElcChBDiDHX01jwWYSriTVQLnE9CVfoIn5ImE+y6HaWA8aclUtlHVNt3OGpaHEFaVAQ3FyejY/UGixxh/4nGytTUn8DVZLxlEIMOZzQncS9bjZUAvCyEsxepk60mdwP5BBHAg+f6BZznQLt2X5mifJ6iJNwnvUuUswrUE+Bk7a4IPYVL3RRvpJdDEa90X7gIWlwIH7MOLUtZzOFY3TQ/iV4k4g5Zi9txqZ1c1WbMi5dQ3KZrez6ieUxzxniK5+i7EacULVhX4OkaxttToeSJ/34OchRCGFU/mGD4qJm0rxvgqwazDTaxIqBHHY4yX+x5sNadqPd5mMjn8XwTaIhsyIq1GZX0GtBjjQ+zF+2T7Q88e/IuFENbgpGIInvsDyI+2L844Yv4AAAAASUVORK5CYII=");
+              background-repeat: no-repeat;
+              background-size: 1.2em 1.2em;
+              background-position-y: center;
+              background-position-x: 0.4em;
+              border-radius: 0px;
+              border-width: 2px;
+              border-color: black;
+              padding-left: 2em;
+              /* box-sizing: content-box; */
+              margin: 0;
+              flex-grow: 5;
+            }
+
+            form button {
+              border-radius: 0;
+              flex-basis: 0;
+            }
+            #about {
+              position: fixed;
+              bottom: .5em;
+              right: .8em;
+            }
+            #search-content > div {
+              justify-content: space-between;
+            }
+            *:focus {
+                z-index: 99999999999;
+            }
+            .news-item {
+              width: 18.3em;
+              --max-height: 11em;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-around;
+              overflow: hidden;
+              /* flex-basis: fit-content; */
+              margin-top: calc(var(--size-l));
+              border-style: solid;
+              border-width: 2px;
+              padding: 8px;
+              padding-bottom: 0;
+              flex-grow: 0.05;
+              flex-shrink: 5;
+            }
+            .news-infobar {
+              color: hotpink;
+              display: inline-block;
+            }
+            .news-infobar p {
+              display: inline-block;
+              margin-bottom: 0;
+              text-wrap: balance;
+            }
+            .news-infobar a {
+              display: inline-block;
+              /* max-height: 4.3em; */
+              overflow: hidden;
+              width: 100%;
+              text-decoration-thickness: 1px;
+              text-underline-position: under;
+              text-decoration-skip-ink: auto;
+            }
+            .description {
+              /* max-height: 20ch; */
+              margin-bottom: var(--size-xs);
+              overflow: hidden;
+            }
+            .news-item summary:focus {
+                font-style: oblique 20deg;
+            }
+            .news-item details[open] summary {
+                font-style: oblique 20deg;
+            }
+      
+        </style>
+        <script>
+            var pageN = 1;
+            const itemsInPage = 40;
+            // var newsItemsFlat;
+            //no globals
+            function contains(corpus, query) {
+                let contains = false;
+                let isArray = Array.isArray(query);
+                if (typeof corpus === 'object' && !isArray) {
+                    corpus = Object.values(corpus);
+                    isArray = true;
+                }
+                if (isArray) {
+                    query.forEach(val => corpus.includes(val) && (contains = true));
+                } else if (typeof query === 'string') {
+                    contains = corpus.includes(query);
+                }
+                return contains;
+            }
+            
+            //no globals
+            function sourcesToHtml(sourcesObj) {
+                let reSourcesObj = {}//fixxxx
+                for (let source in sourcesObj) {
+                    const sourceObj = sourcesObj[source];
+                    const origin = sourceObj.origin;
+                    if (!Object.hasOwn(reSourcesObj, origin)) {
+                        reSourcesObj[origin] = [];
+                    }
+                    reSourcesObj[origin].push(source);
+                }
+                let sourcesHtml = `<li style="padding-top: 0; padding-bottom: 0;">`;
+                const selectAll = `
+                                    <kelp-select-all id="ss-origin-c" target="#origin-div input">
+                                            <label for="select-all-origin">
+                                                <input type="checkbox" id="select-all-origin" onchange="maybeSelectAll()" checked>
+                                                select all
+                                            </label>
+                                        </kelp-select-all>
+                `;
+                for (let origin in reSourcesObj) {
+                    let sourcesArr = reSourcesObj[origin];
+                    sourcesHtml += `
+                                    <li style="padding-top: 0; padding-bottom: 0;">
+                                    <details>
+                                        <summary style="padding: var(--size-m) !important">${origin}</summary>
+                                        ${(sourcesArr.length > 1) ? selectAll.replaceAll('origin', origin) : ''}
+                                        <div id="${origin}-div">`;
+                    for (let source of sourcesArr) {
+                        sourcesHtml += `
+                                            <label for="${source}">
+                                                <input type="checkbox" id="${source}" name="${source}" onchange="maybeSelectAll()" checked /> ${source}
+                                            </label>`;
+                    }
+                    sourcesHtml += `
+                                        </div></li>
+                    `;
+                };
+                return sourcesHtml;
+            }
+
+            //sets 3 globals: sourcesObj & newsItems & newsItemsFlat
+            async function updateNews(update) {
+                var url;
+                if (contains(location.href, ['vercel', 'localhost'])) {
+                    url = location.href + 'api'
+                } else {
+                    url = update ? 'https://doikayt.vercel.app/api' : 'https://emmaj.neocities.org/cache.json';
+                }
+                const jsonReq = await fetch(url, {
+                    method: 'GET',
+                });
+                const jsonT = (await jsonReq.text())//.replace('}}gin":"International"}}', '}}');
+                sourcesObj = JSON.parse(jsonT);
+                document.getElementById('disclosed-sources').innerHTML = sourcesToHtml(sourcesObj);
+                // var newsItems = [];
+                newsItems = [];
+                for (source in sourcesObj) {
+                    const sourceObj = sourcesObj[source];
+                    newsItems.push(sourceObj.items);
+                }
+                // var newsItemsFlat = newsItems.flat(2);
+                newsItemsFlat = newsItems.flat(2);
+                return {newsItems, newsItemsFlat};
+            }
+            
+            //relies on global newsItems
+            function compileNews(newsItems) {
+                var compiledHTML = ''
+                function unHtml(str) {
+                    str = str.replace(/(<[\s\S]*?>)+/g, ' ')
+                    str = str.replaceAll('\\n', ' ')
+                    str = str.replaceAll(/&[^\s]+?;/g, ' ')
+                    str = str.replace(/&[^\s]*?;/g, ' ')
+                    str = str.replaceAll('  ', ' ')
+                    str = str.replaceAll(' s ', "'s ")
+                    return str.split('<')[0]
+                }
+                for (let i = 0; i < newsItems.length; i++) {
+                    const newsItem = newsItems[i]
+                    if (newsItem === undefined) {
+                        continue;
+                    }
+                    var { title, pubDate, link, description, imgUrl } = newsItem?.item || newsItem;
+                    if (pubDate !== 0) {
+                        pubDate = (new Date(pubDate)).toLocaleString(navigator.languages[0], { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+                    } else {
+                        pubDate = 'No Date -- yet';
+                    }
+                    var score = newsItem?.score
+                    if (imgUrl) {
+                        // console.log(imgUrl)
+                    }
+                    let source = link.split('://')[1].split('/')[0].replace(/ww[w0-9]\./, '').split('.')[0]
+                    source = source.toUpperCase()
+                    let longTitle = ''
+                    let longDesc = ''
+                    
+                    score = 1 - score
+                    if (score < 0.3) {
+                        continue
+                    }
+                    if (title.length > 150) {
+                        longTitle = title
+                        title = title.substring(0, 87) + '...' 
+                    }
+                    if (source === 'JEWISHCURRENTS') {
+                        description = title.split(' - ')[1]
+                        title = title.split(' - ')[0]
+                    }
+                    if (description) {
+                        description = description.replace(/\n/g, '')
+                        description = description.replace('undefined', '')
+                        description = description.replace(/([a-z.,'":;!?])([A-Z])/g, '$1 / $2').replaceAll('Click to expand Image', '')
+                        if (description.length > 140) {
+                            longDesc = description
+                            if (longDesc.length > 500) {
+                                longDesc = longDesc.slice(0, longDesc.indexOf(' ', 500) + 1) + '...'
+                            }
+                            description = longDesc.slice(0, longDesc.indexOf(' ', 110) + 1)
+                        }
+                        if (longDesc && !imgUrl) {
+                            description = longDesc;
+                        }
+                    }
+                    else {
+                        description = ''
+                    }
+                    if (!score) {
+                        score = ''
+                    }
+                    if (typeof title === 'string') {
+                        title = title.split(' ')
+                        title = title.slice(0,-1).join(' ') + '&nbsp;' + title[title.length-1]
+                    }
+                    if (longDesc && imgUrl) {
+                        description = `<details>
+                                        <summary style="margin: 0; padding: 0;">${description}...</summary>
+                                        ${longDesc.split(description)[1]}
+                                    </details>`
+                    }
+                    compiledHTML += `
+                <div class="news-item" id="${i}" title="${score}"><span class="news-infobar">
+                        ${imgUrl ? `<img loading="lazy" style="display:block; width: 100%" src="${imgUrl}" alt="Image without alt text"/>` : ''}
+                        (${source}, ${pubDate})<br />
+                        <a href="${link}">${title}</a>
+                    </span>
+                    <p class="description" ${(!imgUrl && !longDesc) ? 'style="font-size: 1.2em"' : ''}>${description}${(!imgUrl && !longDesc) ? '...' : ''}</p>
+                </div>`
+                    }
+                return compiledHTML.replaceAll(' ()', '')
+            }
+
+            document.body.addEventListener('keydown', (e) => {
+                if (e.target.tagName === "DETAILS" && e.key === "Enter") {
+                    e.target.children[0].focus();
+                }
+            })
+
+            //stemmer code from "words" on github
+            var x={ational:"ate",tional:"tion",enci:"ence",anci:"ance",izer:"ize",bli:"ble",alli:"al",entli:"ent",eli:"e",ousli:"ous",ization:"ize",ation:"ate",ator:"ate",alism:"al",iveness:"ive",fulness:"ful",ousness:"ous",aliti:"al",iviti:"ive",biliti:"ble",logi:"log"},r={icate:"ic",ative:"",alize:"al",iciti:"ic",ical:"ic",ful:"",ness:""},$="[^aeiou]",o="[aeiouy]",i="("+$+"[^aeiouy]*)",n="("+o+"[aeiou]*)",l=new RegExp("^"+i+"?"+n+i),g=new RegExp("^"+i+"?"+n+i+n+"?$"),s=new RegExp("^"+i+"?("+n+i+"){2,}"),a=new RegExp("^"+i+"?"+o),f=new RegExp("^"+i+o+"[^aeiouwxy]$"),v=/ll$/,z=/^(.+?)e$/,p=/^(.+?)y$/,w=/^(.+?(s|t))(ion)$/,b=/^(.+?)(ed|ing)$/,m=/(at|bl|iz)$/,E=/^(.+?)eed$/,y=/^.+?[^s]s$/,I=/^.+?(ss|i)es$/,L=/([^aeiouylsz])\1$/,R=/^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/,d=/^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/,C=/^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/;function stemmer(u){let e=String(u).toLowerCase();if(e.length<3)return e;let c=!1;e.codePointAt(0)===121&&(c=!0,e="Y"+e.slice(1)),I.test(e)?e=e.slice(0,-2):y.test(e)&&(e=e.slice(0,-1));let t;return(t=E.exec(e))?l.test(t[1])&&(e=e.slice(0,-1)):(t=b.exec(e))&&a.test(t[1])&&(e=t[1],m.test(e)?e+="e":L.test(e)?e=e.slice(0,-1):f.test(e)&&(e+="e")),(t=p.exec(e))&&a.test(t[1])&&(e=t[1]+"i"),(t=R.exec(e))&&l.test(t[1])&&(e=t[1]+x[t[2]]),(t=d.exec(e))&&l.test(t[1])&&(e=t[1]+r[t[2]]),(t=C.exec(e))?s.test(t[1])&&(e=t[1]):(t=w.exec(e))&&s.test(t[1])&&(e=t[1]),(t=z.exec(e))&&(s.test(t[1])||g.test(t[1])&&!f.test(t[1]))&&(e=t[1]),v.test(e)&&s.test(e)&&(e=e.slice(0,-1)),c&&(e="y"+e.slice(1)),e}
+
+            //no globals
+            function filterSources(newsItems, sourcesObj, sources) {
+                const sourceUrls = [];
+                for (let i = 0; i < sources.length; i++) {
+                    sourceUrls.push(sourcesObj[sources[i].name].url.split('/')[2])
+                }
+                console.log({sourceUrls})
+                const newNewsItems = [];
+                for (let newsItem of newsItems) {
+                    if (newsItem === undefined) {
+                        continue;
+                    }
+                    if (sourceUrls.includes(newsItem.link.split('/')[2])) {
+                        newNewsItems.push(newsItem);
+                    } else {
+                        console.log(newsItem.link.split('/')[2])
+                    }
+                }
+                // console.log(newNewsItems)
+                return newNewsItems;
+            }
+
+            //no globals
+            function searchNews(query, newsItems) {
+                const fuse = new Fuse(newsItems, {
+                    keys: [{name: 'title', weight: 2}, {name: 'description', weight: 1}, {name: 'link', weight:1}],
+                    ignoreLocation: true,
+                    includeScore: true,
+                    useExtendedSearch: true,
+                    threshold: .3,
+                    useTokenSearch: true,
+                    tokenMatch: 'all',
+                    findAllMatches: true
+                })
+                if (query.length > 4) {
+                    query = stemmer(query)
+                }
+                return fuse.search(query)
+            }
+
+            //sets + relies on global newsItems
+            function dumpNews(query, newsItems) {
+                if (query) {
+                    newsItems = searchNews(query, newsItems);
+                    newsItems.sort((a,b)=>{
+                        const dateA = a.item.normPubDate + a.score/60;
+                        // console.log(dateA)
+                        const dateB = b.item.normPubDate + b.score/60;
+                        let diff = dateB - dateA;
+                        return dateB-dateA;
+                    })
+                } else {
+                    newsItems.sort((a,b)=>{
+                        const dateA = a.pubDate;
+                        const dateB = b.pubDate;
+                        let diff = dateB - dateA;
+                        return dateB-dateA;
+                    })
+                }
+                currItemsN = newsItems.length;
+                const newsHtml = compileNews(newsItems);
+                const sC = document.getElementById('search-content');
+                sC.innerHTML = newsHtml;
+                document.body.style.display = 'block';
+                maybeSelectAll()
+                return newsItems;
+            }
+            
+                
+                const params = new URL(location.href).searchParams;
+                searchbar.value = searchbar.value ? searchbar.value : params.get('q');//?
+                
+                
+                //no globals
+                function getSelectedSources() {
+                    const sourceInputs = [...document.querySelectorAll('#disclosed-sources div input')];
+                    const sources = [];
+                    for (let i = 0; i < sourceInputs.length; i++) {
+                        if (sourceInputs[i].checked) {
+                            sources.push(sourceInputs[i]);
+                        }
+                    }
+                    return sources;
+                }
+
+
+                //no globals
+                //search content -> {height, columns, rows}
+                function sConHCR(nNewsI) {
+
+                    var sCon = document.querySelector('#search-content');
+                    var sConS = getComputedStyle(sCon);
+                    var newsItem1 = document.querySelector('.news-item');
+                    var nItem1S = getComputedStyle(newsItem1);
+
+                    const em = +nItem1S.getPropertyValue('font-size').slice(0,-2);
+
+                    var style_sheet = document.styleSheets[document.styleSheets.length-1];
+                    var CSS_Rules = style_sheet.cssRules;
+
+                    for (const rule of CSS_Rules) {
+                        if (rule.cssText.includes('.news-item {')) {
+                            var nItemStyleS = rule.cssText;
+                        }
+                    }
+
+                    const emWidth = +nItemStyleS.split('width: ')[1].split('em')[0];
+                    const mHeightEm = +nItemStyleS.split('max-height: ')[1].split('em')[0];
+
+                    if (!nNewsI) {
+                        return 'no news items?';
+                    }
+
+                    var nItem1W = em*emWidth;
+
+                    var sConW = +sConS.getPropertyValue('width').slice(0,-2);
+
+                    var gap = +sConS.getPropertyValue('gap').split('px')[0]
+ 
+                    nItem1W += gap
+                    var height = getComputedStyle(newsItem1).height
+                    height = height ? height : 'auto'
+
+                    var nCols = Math.floor(sConW/nItem1W)
+
+                    var nRows = Math.floor(nNewsI/nCols)
+
+                    if (nRows === 1) {
+                        nCols = nNewsI
+                    }
+
+                    var height = height*nRows
+
+                    return {height, nCols, nRows}
+                }
+
+
+
+            function styleNews(newsItemsFlat) {
+
+                var sCon = document.querySelector('#search-content');
+                var sConS = getComputedStyle(sCon);
+                var newsItem1 = document.querySelector('.news-item');
+                var nItem1S = getComputedStyle(newsItem1);
+                // search-content -> {height, nCols, nRows}
+
+                const em = +nItem1S.getPropertyValue('font-size').slice(0,-2);
+
+                style_sheet = document.styleSheets[document.styleSheets.length-1];
+                CSS_Rules = style_sheet.cssRules;
+
+                for (const rule of CSS_Rules) {
+                    if (rule.cssText.includes('.news-item {')) {
+                        var nItemStyleS = rule.cssText
+                    }
+                }
+
+                const emWidth = +nItemStyleS.split('width: ')[1].split('em')[0]
+
+                const mHeightEm = +nItemStyleS.split('max-height: ')[1].split('em')[0]
+
+                var nNewsI = newsItemsFlat.length
+
+                //relies on local sConD, sCon
+                //relies on global newsItems
+                function updateGrid() {
+                    var test = []
+                    let sConD = sConHCR(itemsInPage)
+                    sCon.style.height = sConD.height + 'px'
+                    
+                    // oldNewsItems = newsItems.cloneNode()
+                    //alert(newsItems[0])
+                    var page = newsItems.slice((pageN-1)*itemsInPage, pageN*itemsInPage)
+
+
+
+                    // var i = 4;
+                    
+                    // for (var newsItem of page) {
+                    //     const hasImg = newsItem.firstChild.children[0].tagName === 'IMG';
+                    //     const newsItemA = newsItem.firstChild.children[1 + hasImg];
+                    //     i++;
+                    //     newsItemA.tabIndex = i;
+                    //     console.log(newsItemA)
+                    // }
+
+
+                    page = gridify(sConD.nRows, sConD.nCols, page);
+                    console.log({page})
+                    sCon.replaceChildren(...page);
+                    sCon.innerHTML = sCon.innerHTML.replaceAll('undefined', '')
+                    
+                    
+                    
+                }
+
+                //relies on global newsItems
+                //uses flexbox columns to create a masonry-like grid
+                var firstTime = false;
+                function gridify(rows, cols, gridlings) {
+
+                    const restyleNewsder = gridlings.length % cols
+
+                    if (restyleNewsder) {
+                        rows--
+                    }
+
+                    var columns = []
+
+                    for (let c = 1; c < cols+1; c++) {
+                        columns[c] = document.createElement('div')
+                        columns[c].className = "flex direction-column"
+                        const column = columns[c]
+                        for (let r = 1; r < rows+1; r++) {
+                            const gridIndex = (r - 1)*cols + c
+                            const elem = gridlings[gridIndex-1]
+                            if (elem) {
+                                //a element within newsItem
+                                const hasImg = elem.firstChild.children[0].tagName === 'IMG';
+                                try {;
+                                    //todo: un-hardcode this stuff better!!
+                                    const elemA = elem.firstChild.children[1 + hasImg];
+                                    
+                                    elem.firstChild.children[1 + hasImg].tabIndex = gridIndex+4;
+
+                                    if (elem.children.length > 2) {
+                                        elem.children[2].tabIndex = gridIndex+4;
+                                    }
+                                    
+                                    
+                                }
+                                catch {}
+                            }
+                            column.append(elem)
+                        }
+                    }
+
+                    return columns.slice(1)
+                }
+                // var nItems = Array.from(document.querySelectorAll('.news-item'))
+                
+                if (!newsItems) {
+                    var newsItems = Array.from(sCon.cloneNode(true).children)
+                    console.log(newsItems)
+                }
+
+
+                // var nItemsB = Array.from(document.querySelectorAll('.news-item'))
+            
+                updateGrid()
+                
+                
+            }
+
+            
+            //relies on global newsItemsFlat, sourcesObj, sources
+            async function initNews(/*sourcesDict*/) {
+                // var {newsItems, newsItemsFlat} = sourcesDict;
+                const sources = getSelectedSources();
+                var newsItems = dumpNews(searchbar.value, filterSources(newsItemsFlat, sourcesObj, sources));
+                styleNews(newsItems);
+                const maxPage = Math.ceil(currItemsN/itemsInPage);
+                page_badge.innerHTML = `Page ${pageN}/${maxPage}`;
+                submit_button.onclick = () => initNews();
+                window.scrollTo(0, 0);
+                return newsItemsFlat;
+            }
+
+            //relies on globals newsItemsFlat and sourcesObj
+            // function reSearchNews(newsItems) {
+            //     const sources = getSelectedSources();
+            //     var newsItems = filterSources(newsItems, sourcesObj, sources);
+            //     newsItems = dumpNews(searchbar.value, newsItems);
+                
+            //     styleNews(newsItems);
+            // }
+            
+            (async () => {
+                // {sourcesObj, newsItems, newsItemsFlat} = await updateNews(false);
+                await updateNews(false);
+                initNews({sourcesObj, newsItems, newsItemsFlat});
+                var superSelectAll = document.getElementById('super-select-all');
+                superSelectAll.click();
+                maybeSelectAll()
+                await updateNews(true);
+                initNews();
+                maybeSelectAll()
+                const uGridD = debounce(updateGrid, 250);
+                // Create a debounced version of updateGrid with a 250ms delay
+
+                window.addEventListener('resize', uGridD);
+
+                const selectionContainer = document.getElementById('selection-container');
+
+                
+            })();
+
+
+            //no globals
+            //from https://dev.to/teaganga/understanding-debounce-in-javascript-a-guide-with-examples-3cm4
+            function debounce(func, wait) {
+                    let timeout;
+                    return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            }
+
+            
+            
+            function maybeSelectAll() {
+                const numChecked = document.querySelectorAll('#disclosed-sources input[type="checkbox"]:checked').length;
+                const numSources = Object.keys(sourcesObj).length;
+                const numSelectAlls = document.querySelectorAll('#disclosed-sources label[for*="select-all"]').length;
+                if (numChecked === numSources + numSelectAlls) {
+                    const superSelectAll = document.getElementById('super-select-all');
+                    if (!superSelectAll?.checked) {
+                      superSelectAll.click();
+                    }
+                }
+            }            
+              
+            async function nextPage() {
+                const maxPage = Math.ceil(currItemsN/itemsInPage);
+                if (pageN !== maxPage) {
+                    pageN++;
+                    submit_button.click();
+                    if (pageN === maxPage) {
+                        next_btn.disabled = true;
+                    }
+                    prev_btn.disabled = false;
+                    next_btn.scrollIntoView();
+                }
+            }
+
+            async function lastPage() {
+                if (pageN !== 1) {
+                    pageN--;
+                    submit_button.click();
+                    if (pageN === 0) {
+                        prev_btn.disabled = true;
+                    }
+                    next_btn.disabled = false;
+                    prev_btn.scrollIntoView();
+                }
+            }
+        </script>
+    </body>
+</html>
