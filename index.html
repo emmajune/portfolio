@@ -1,10 +1,57 @@
 <!doctype html>
 <html>
   <head>
-    <title>Emma June Portfolio (Very WIP)</title>
+    <title>EmmaJune Portfolio (Very WIP)</title>
+    <link href="https://cdn.staticdelivr.com/gfonts/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   </head>
-  <body>
-    <h3>
+  <body style="font-family: 'Atkinson Hyperlegible'; margin: 8vmin">
+    <p style="font-size: 8vmin;">
+      <strong>EmmaJ</strong>une <span style="font-size: 6vmin">(Abraham Rosenthal Knisbacher)</span> 
+      <div id="details-div">
+        <details>
+          <summary><strong>Org</strong>anizer,</summary>
+          asd;lfkj asd; kljasdf l;kjads;f jaoe ihqpwoethui apsi uhapio napoeirit [aoetj o[ewijt oewt ]]
+        </details>
+        <details>
+          <summary>Poet,</summary>
+        </details>
+        <details>
+          <summary>Teacher,</summary>
+        </details>
+        <details>
+          <summary>Coder</summary>
+        </details>
+      </div>
+    </p>
+    <style>
+      #details-div {
+        display: flex;
+        gap: 5vmin;
+        flex-wrap: wrap;
+      }
+      details {
+        font-size: 8vmin;
+      }
+      summary {
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        list-style-type: "";
+        text-decoration: underline dotted black 2px;
+      }
+      summary:hover {
+        text-decoration-color: black;
+        text-decoration-style: dashed;
+      }
+      summary:focus {
+        text-decoration-color: black;
+        text-decoration-style: dashed;
+      }
+      details:open > summary {
+        font-style: italic;
+      }
+    </style>
+    <!-- <h3>
       Coding Projects:
     </h3>
     <ul>
@@ -17,6 +64,6 @@
       <li>
         <a href="marklets">Marklets (Assorted Bookmarklets)</a>
       </li>
-    </ul>
+    </ul> -->
   </body>
 </html>
