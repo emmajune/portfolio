@@ -23,18 +23,20 @@
         </style>
         <script>
             var n = 0;
-            while (p404.innerText.length < 2000) {
-                const text = p404.innerText;
-                console.log(text)
+            p404Clone = p404.cloneNode();
+            while (p404Clone.innerText.length < 2000) {
+                const text = p404Clone.innerText;
+                // console.log(text)
                 var next = (++n % 2) ? ' 0' : ' 4';
-                console.log(text[text.length - 1])
+                // console.log(text[text.length - 1])
                 const span = document.createElement('span');
 
                 span.innerHTML = next;
                 span.style.transform = `scale(${1 + n/200}) skew(${rando(-180, 180)}deg)`;
                 span.style.display = 'inline-block'
-                p404.innerHTML += ' ' + span.outerHTML;
+                p404Clone.innerHTML += ' ' + span.outerHTML;
             }
+            p404.replaceWith(p404Clone);
         </script>
     </body>
 </html>

@@ -57,6 +57,7 @@
         <script>
             // constants
             const {DeckGL, LineLayer, PointCloudLayer, CollisionFilterExtension, ScatterplotLayer, TextLayer} = deck;
+            
             const externalDrawOptions = {
                         'tsucs': {zoom: 2},
                         'newton': {zoom: 9},
@@ -1660,7 +1661,7 @@
                 if (degree > 3) {
                   wMin = min(wCoords)
                   wMax = max(wCoords)
-                  normalize(wCoords, wMin, wMax, wScale)
+                  normalize(wCoords, wMin, wMax, 20)
                 }
                 if (degree > 4) {
                   const vMin = min(vCoords)
@@ -1725,7 +1726,11 @@
                     container: 'deckgl_container',
                     controller: true,
                     layers: [layer],
-                    views: [new deck.OrbitView()]
+                    views: [new deck.OrbitView()],
+                    // deviceProps: {
+                    //     type: 'webgpu',
+                    //     adapters: [webgpuAdapter]
+                    // }
                 } 
                 if (dim===2) {
                     if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {
