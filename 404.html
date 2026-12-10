@@ -8,7 +8,7 @@
     <body style="font-size:5vmin;">
         <br/>
         <span style="margin: 2em">nothing here -- try <a href="index.html">going home</a></span>
-        <p id="p404"><span>4</span></p>
+        <p id="p404"><span>4 </span></p>
         <style>
             * {
                 text-wrap: wrap;
@@ -23,20 +23,13 @@
         </style>
         <script>
             var n = 0;
-            p404Clone = p404.cloneNode();
-            while (p404Clone.innerText.length < 2000) {
-                const text = p404Clone.innerText;
-                // console.log(text)
+            var tempInnerHtml = '';
+            while (n < 2000) {
                 var next = (++n % 2) ? ' 0' : ' 4';
-                // console.log(text[text.length - 1])
-                const span = document.createElement('span');
-
-                span.innerHTML = next;
-                span.style.transform = `scale(${1 + n/200}) skew(${rando(-180, 180)}deg)`;
-                span.style.display = 'inline-block'
-                p404Clone.innerHTML += ' ' + span.outerHTML;
+                const spanHtml = `<span style="display: inline-block; transform: scale(${1 + n/200}) skew(${rando(-180, 180)}deg)">${next}</span>`
+                tempInnerHtml += ' ' + spanHtml;
             }
-            p404.replaceWith(p404Clone);
+            p404.innerHTML += tempInnerHtml;
         </script>
     </body>
 </html>
