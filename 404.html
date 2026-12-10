@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+    <head>
+        <title>404 - nothing found</title>
+        <link href="https://cdn.staticdelivr.com/gfonts/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <script src="dependencies/rando.min.js"></script>
+    </head>
+    <body style="font-size:5vmin;">
+        <br/>
+        <span style="margin: 2em">nothing here -- try <a href="index.html">going home</a></span>
+        <p id="p404"><span>4</span></p>
+        <style>
+            * {
+                text-wrap: wrap;
+                overflow-wrap: break-word;
+                font-family: 'Atkinson Hyperlegible';
+                user-select: none;
+            }
+            body {
+                overflow: hidden;
+                width: 100vw;
+            }
+        </style>
+        <script>
+            var n = 0;
+            function infinity404() {
+                const text = p404.innerText;
+                console.log(text)
+                var next = (++n % 2) ? ' 0' : ' 4';
+                console.log(text[text.length - 1])
+                const span = document.createElement('span');
+
+                span.innerHTML = next;
+                span.style.transform = `scale(${1 + n/200}) skew(${rando(-180, 180)}deg)`;
+                span.style.display = 'inline-block'
+                p404.innerHTML += ' ' + span.outerHTML;
+            }
+            while (p404.innerText.length < 2000) {
+                infinity404()
+            }
+        </script>
+    </body>
+</html>
