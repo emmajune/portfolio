@@ -5,9 +5,9 @@
 <html>
     <head>
         <title>strange attractor art!!</title>
-        <script src="deck.min.js"></script>
-        <script src="rando.min.js"></script>
-        <script src="merge-images.js"></script>
+        <script src="dependencies/deck.min.js"></script>
+        <script src="dependencies/rando.min.js"></script>
+        <script src="dependencies/merge-images.js"></script>
     </head>
     <body>
         <div id="deckgl_container">
@@ -99,7 +99,7 @@
                     params: ()=>{
                         var exp = rando([2,3,4,5,7]).value
                         return [
-                        -0.7623860293700191 + Math.random()*exp/600,
+                        -0.7623860293700191 + rando()*exp/600,
                         -0.6638578730949067 + Math.random()*exp/600,
                         1.8167801002094635 + Math.random()*exp/4000,
                         -2.7677186549504844 + Math.random()*exp/600,
@@ -226,10 +226,10 @@
                         ]
                     },
                     params: ()=>[
-                        .69 + .002*rando([1,2,3,6,7,8,9,10]).value,
-                        -.8 - .001*Math.random()
+                        .5 + rando(1,3)*.1 + rando()*.0006,
+                        -.8 - rando([0,5]).value*.01
                     ],
-                    init: d=>[-0.6 + Math.random()*1.2, -0.6 + Math.random()*1.2, -0.6 + Math.random()*1.2],
+                    init: d=>[-.6 + rando()*1.2, -.6 + rando()*1.2, -.6 + rando()*1.2],
                     dim: 2,
                     drawOptions: {
                         opacity: 1,
@@ -469,7 +469,7 @@
                     dim: 2,
                     drawOptions: {
                         opacity: .1,
-                        width: .5,
+                        width: 1,
                         zoom: 7
                     },
                     source: 'https://www.mitchr.me/SS/PickoverPopcorn/index.html' //modified a bit
@@ -1410,6 +1410,7 @@
             delete fancyCmaps.Bilbao
             delete fancyCmaps.Lisbon
             delete fancyCmaps.NaviaW
+            delete fancyCmaps.Acton
             const {Devon, Lajolla, Fes, Imola, Glasgow, Hawaii} = fancyCmaps
             const goodFancyCmaps = {Devon, Lajolla, Fes, Imola, Glasgow, Hawaii/*?!*/}
             const nSteps = 1000000
@@ -1417,10 +1418,12 @@
             const xCoords = new Float64Array(nSteps+1)
             const yCoords = new Float64Array(nSteps+1)
             const zCoords = new Float64Array(nSteps+1)
+            const flatXYZ = new Float64Array(nSteps*3 + 3);
             const wCoords = new Float64Array(nSteps+1)
             const vCoords = new Float64Array(nSteps+1)
             const uCoords = new Float64Array(nSteps+1)
             const sCoords = new Float64Array(nSteps+1)
+            const allAxes = [xCoords, yCoords, zCoords, wCoords, vCoords, uCoords, sCoords];
             var plot = undefined
             var isEmpty = true
             // utility functions
@@ -1465,14 +1468,16 @@
                     return qVals
             }
             function quantizeRGB(colors, n) {
-                const reds = []
-                const greens = []
-                const blues = []
+                console.log(colors)
+                const reds = new Float64Array(colors.length);
+                const greens = new Float64Array(colors.length);
+                const blues = new Float64Array(colors.length);
+                const flatRGB = new Float64Array(colors.length*3);
                 for (let i = 0; i < colors.length; i++) {
                     let color = colors[i]
-                    reds.push(color[0])
-                    greens.push(color[1])
-                    blues.push(color[2])
+                    reds[i] = (color[0])
+                    greens[i] = (color[1])
+                    blues[i] = (color[2])
                 }
                 return {
                     r: quantize(reds, n),
@@ -1544,210 +1549,6 @@
             function getColor(colors, i) {
                 return [colors.r[i], colors.g[i], colors.b[i]]
             }
-            first = 0
-            //all rk4Step functions based on code here: https://www.mysimulator.uk/content/tutorials/rk4-javascript-30-lines-tutorial.html
-            function rk4Step(f, t, y, params, dt) {
-                const k1 = f(y, params, t);
-                if (first === 0){console.log({k1}); first++}
-                var state = [
-                    y[0] + k1[0]*(dt/2),
-                    y[1] + k1[1]*(dt/2),
-                    y[2] + k1[2]*(dt/2)
-                ]
-                const k2 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k2[0]*(dt/2),
-                    y[1] + k2[1]*(dt/2),
-                    y[2] + k2[2]*(dt/2)
-                ]
-                const k3 = f(state, params, t + dt / 2,)
-                state = [
-                    y[0] + k3[0]*dt,
-                    y[1] + k3[1]*dt,
-                    y[2] + k3[2]*dt
-                ]
-                const k4 = f(state, params, t + dt)
-                const sum0 = k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]
-                const sum1 = k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]
-                const sum2 = k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]
-                return [
-                    state[0] + sum0*(dt/6),
-                    state[1] + sum1*(dt/6),
-                    state[2] + sum2*(dt/6)
-                ]
-            }
-            function rk4Step4d(f, t, y, params, dt) {
-                const k1 = f(y, params, t);
-                var state = [
-                    y[0] + k1[0]*(dt/2),
-                    y[1] + k1[1]*(dt/2),
-                    y[2] + k1[2]*(dt/2),
-                    y[3] + k1[3]*(dt/2)
-                ]
-                const k2 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k2[0]*(dt/2),
-                    y[1] + k2[1]*(dt/2),
-                    y[2] + k2[2]*(dt/2),
-                    y[3] + k2[3]*(dt/2)
-                ]
-                const k3 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k3[0]*dt,
-                    y[1] + k3[1]*dt,
-                    y[2] + k3[2]*dt,
-                    y[3] + k3[3]*dt
-                ]
-                const k4 = f(state, params, t + dt)
-                const sum0 = k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]
-                const sum1 = k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]
-                const sum2 = k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]
-                const sum3 = k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]
-                return [
-                    state[0] + sum0*(dt/6),
-                    state[1] + sum1*(dt/6),
-                    state[2] + sum2*(dt/6),
-                    state[3] + sum3*(dt/6)
-                ]
-            }
-            function rk4Step5d(f, t, y, params, dt) {
-                const k1 = f(y, params, t);
-                var state = [
-                    y[0] + k1[0]*(dt/2),
-                    y[1] + k1[1]*(dt/2),
-                    y[2] + k1[2]*(dt/2),
-                    y[3] + k1[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2)
-                ]
-                const k2 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k2[0]*(dt/2),
-                    y[1] + k2[1]*(dt/2),
-                    y[2] + k2[2]*(dt/2),
-                    y[3] + k2[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2)
-                ]
-                const k3 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k3[0]*dt,
-                    y[1] + k3[1]*dt,
-                    y[2] + k3[2]*dt,
-                    y[3] + k3[3]*dt,
-                    y[4] + k1[4]*dt
-                ]
-                const k4 = f(state, params, t + dt)
-                const sum0 = k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]
-                const sum1 = k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]
-                const sum2 = k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]
-                const sum3 = k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]
-                const sum4 = k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]
-                return [
-                    state[0] + sum0*(dt/6),
-                    state[1] + sum1*(dt/6),
-                    state[2] + sum2*(dt/6),
-                    state[3] + sum3*(dt/6),
-                    state[4] + sum4*(dt/6)
-                ]
-            }
-            function rk4Step6d(f, t, y, params, dt) {
-                const k1 = f(y, params, t);
-                var state = [
-                    y[0] + k1[0]*(dt/2),
-                    y[1] + k1[1]*(dt/2),
-                    y[2] + k1[2]*(dt/2),
-                    y[3] + k1[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2),
-                    y[5] + k1[5]*(dt/2)
-                ]
-                const k2 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k2[0]*(dt/2),
-                    y[1] + k2[1]*(dt/2),
-                    y[2] + k2[2]*(dt/2),
-                    y[3] + k2[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2),
-                    y[5] + k1[5]*(dt/2)
-                ]
-                const k3 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k3[0]*dt,
-                    y[1] + k3[1]*dt,
-                    y[2] + k3[2]*dt,
-                    y[3] + k3[3]*dt,
-                    y[4] + k1[4]*dt,
-                    y[5] + k1[5]*dt
-                ]
-                const k4 = f(state, params, t + dt)
-                const sum0 = k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]
-                const sum1 = k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]
-                const sum2 = k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]
-                const sum3 = k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]
-                const sum4 = k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]
-                const sum5 = k1[5] + 2 * k2[5] + 2 * k3[5] + k4[5]
-                return [
-                    state[0] + sum0*(dt/6),
-                    state[1] + sum1*(dt/6),
-                    state[2] + sum2*(dt/6),
-                    state[3] + sum3*(dt/6),
-                    state[4] + sum4*(dt/6),
-                    state[5] + sum5*(dt/6)
-                ]
-            }
-            function rk4Step7d(f, t, y, params, dt) {
-                // if (y[0]) {
-                //     console.log(y)
-                // } 
-                const k1 = f(y, params, t);
-                // if(k1[0]) {
-                //     console.log(k1)
-                // }
-                var state = [
-                    y[0] + k1[0]*(dt/2),
-                    y[1] + k1[1]*(dt/2),
-                    y[2] + k1[2]*(dt/2),
-                    y[3] + k1[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2),
-                    y[5] + k1[5]*(dt/2),
-                    y[6] + k1[6]*(dt/2),
-                ]
-                const k2 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k2[0]*(dt/2),
-                    y[1] + k2[1]*(dt/2),
-                    y[2] + k2[2]*(dt/2),
-                    y[3] + k2[3]*(dt/2),
-                    y[4] + k1[4]*(dt/2),
-                    y[5] + k1[5]*(dt/2),
-                    y[6] + k1[6]*(dt/2),
-                ]
-                const k3 = f(state, params, t + dt / 2)
-                state = [
-                    y[0] + k3[0]*dt,
-                    y[1] + k3[1]*dt,
-                    y[2] + k3[2]*dt,
-                    y[3] + k3[3]*dt,
-                    y[4] + k1[4]*dt,
-                    y[5] + k1[5]*dt,
-                    y[6] + k1[6]*dt,
-                ]
-                const k4 = f(state, params, t + dt)
-                const sum0 = k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]
-                const sum1 = k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]
-                const sum2 = k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]
-                const sum3 = k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]
-                const sum4 = k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]
-                const sum5 = k1[5] + 2 * k2[5] + 2 * k3[5] + k4[5]
-                const sum6 = k1[6] + 2 * k2[6] + 2 * k3[6] + k4[6]
-                return [
-                    state[0] + sum0*(dt/6),
-                    state[1] + sum1*(dt/6),
-                    state[2] + sum2*(dt/6),
-                    state[3] + sum3*(dt/6),
-                    state[4] + sum4*(dt/6),
-                    state[5] + sum5*(dt/6),
-                    state[6] + sum6*(dt/6)
-                ]
-            }
             function normalize(coords, minval, maxval, ratio = 1) {
                 var maxval = max(coords)
                 var minval = min(coords)
@@ -1801,143 +1602,90 @@
                     yCoords[i+1] = state[1]
                 }
             }
-            function integrate(f, y0, params, dt, nSteps) {
+            first = 0
+            function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
                 const time1 = performance.now()
+                const degree = allAxes.length;
+                y0 = new Float64Array(y0);
+                params = new Float64Array(params);
                 var t = 0, y = y0
-                xCoords[0] = y0[0]
-                yCoords[0] = y0[1]
-                zCoords[0] = y0[2]
+                for (let i = 0; i < degree; i++) {
+                  allAxes[i][0] = y0[i];
+                }
                 console.log({f, t, y, params, dt})
                 for (let i = 0; i < nSteps; i++) {
-                    y = rk4Step(f, t, y, params, dt);
+                    //rk4 step, based on https://www.mysimulator.uk/content/tutorials/rk4-javascript-30-lines-tutorial.html
+                    const k1 = f(y, params, t);
+                    if (first === 0){ first++}
+                    const state = new Float64Array(y.length);
+                  	for (let i = 0; i < y.length; i++) {
+                        state[i] = y[i] + k1[i]*(dt/2);
+                    }
+                    const k2 = f(state, params, t + dt / 2)
+                  	for (let i = 0; i < y.length; i++) {
+                        state[i] = y[i] + k2[i]*(dt/2);
+                    }
+                  	const k3 = f(state, params, t + dt / 2,)
+                  	for (let i = 0; i < y.length; i++) {
+                        state[i] = y[i] + k3[i]*dt;
+                    }
+                    const k4 = f(state, params, t + dt)
+                    const sum = [];
+                    for (let i = 0; i < y.length; i++) {
+                        sum[i] = k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i];
+                    }
+                    const result = [];
+                  	for (let i = 0; i < y.length; i++) {
+                        result[i] = state[i] + sum[i]*(dt/6);
+                    }
+                    //end of rk4 step
+                    y = result;
                     t += dt;
-                    xCoords[i+1] = y[0]
-                    yCoords[i+1] = y[1]
-                    zCoords[i+1] = y[2]
+                    xCoords[i+1] = y[0];
+                    yCoords[i+1] = y[1];
+                    zCoords[i+1] = y[2];
+                    if (degree > 3) {
+                      wCoords[i+1] = y[3]
+                    }
+                    if (degree > 4) {
+                      vCoords[i+1] = y[4]
+                    }
+                    if (degree > 5) {
+                      uCoords[i+1] = y[5]
+                    }
+                    if (degree > 6) {
+                      sCoords[i+1] = y[6]
+                    }
+                }
+                if (degree > 3) {
+                  wMin = min(wCoords)
+                  wMax = max(wCoords)
+                  normalize(wCoords, wMin, wMax, wScale)
+                }
+                if (degree > 4) {
+                  const vMin = min(vCoords)
+                  const vMax = max(vCoords)
+                  normalize(vCoords, vMin, vMax)
+                }
+                if (degree > 5) {
+                  const uMin = min(uCoords)
+                  const uMax = max(uCoords)
+                  normalize(uCoords, uMin, uMax, 35)
+                }
+                if (degree > 6) {
+                  const sMin = min(sCoords)
+                  const sMax = max(sCoords)
+                  normalize(sCoords, sMin, sMax, 359)
+                }
+                for (let i = 0; i < nSteps; i++) {
+                  flatXYZ[(i+1)*3 - 2] = xCoords[i];
+                  flatXYZ[(i+1)*3 - 1] = yCoords[i];
+                  flatXYZ[(i+1)*3] = zCoords[i];
                 }
                 const time2 = performance.now()
                 console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
             }
-            function integrate4d(f, y0, params, dt, nSteps, wScale=2.5) {
-                const time1 = performance.now()
-                let t = 0, y = y0
-                // arr[0] = [y0];
-                xCoords[0] = y0[0]
-                yCoords[0] = y0[1]
-                zCoords[0] = y0[2]
-                wCoords[0] = y0[3]
-                for (let i = 0; i < nSteps + 1; i++) {
-                    y = rk4Step4d(f, t, y, params, dt);
-                    t += dt;
-                    // arr[i+1] = (y);
-                    xCoords[i+1] = y[0]
-                    yCoords[i+1] = y[1]
-                    zCoords[i+1] = y[2]
-                    wCoords[i+1] = y[3]
-                }
-                wMin = min(wCoords)
-                wMax = max(wCoords)
-                normalize(wCoords, wMin, wMax, wScale)
-                const time2 = performance.now()
-                console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
-            }
-            function integrate5d(f, y0, params, dt, nSteps, wScale=2.5) {
-                const time1 = performance.now()
-                let t = 0, y = y0
-                // arr[0] = [y0];
-                xCoords[0] = y0[0]
-                yCoords[0] = y0[1]
-                zCoords[0] = y0[2]
-                wCoords[0] = y0[3]
-                vCoords[0] = y0[4]
-                for (let i = 0; i < nSteps + 1; i++) {
-                    y = rk4Step5d(f, t, y, params, dt);
-                    t += dt;
-                    // arr[i+1] = (y);
-                    xCoords[i+1] = y[0]
-                    yCoords[i+1] = y[1]
-                    zCoords[i+1] = y[2]
-                    wCoords[i+1] = y[3]
-                    vCoords[i+1] = y[4]
-                }
-                const wMin = min(wCoords)
-                const wMax = max(wCoords)
-                normalize(wCoords, wMin, wMax, wScale)
-                const vMin = min(vCoords)
-                const vMax = max(vCoords)
-                normalize(vCoords, vMin, vMax)
-                const time2 = performance.now()
-                console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
-            }
-            function integrate6d(f, y0, params, dt, nSteps, wScale=2.5) {
-                console.log(y0)
-                const time1 = performance.now()
-                let t = 0, y = y0
-                xCoords[0] = y0[0]
-                yCoords[0] = y0[1]
-                zCoords[0] = y0[2]
-                wCoords[0] = y0[3]
-                vCoords[0] = y0[4]
-                uCoords[0] = y0[5]
-                for (let i = 0; i < nSteps + 1; i++) {
-                    y = rk4Step6d(f, t, y, params, dt);
-                    t += dt;
-                    xCoords[i+1] = y[0]
-                    yCoords[i+1] = y[1]
-                    zCoords[i+1] = y[2]
-                    wCoords[i+1] = y[3]
-                    vCoords[i+1] = y[4]
-                    uCoords[i+1] = y[5]
-                }
-                const wMin = min(wCoords)
-                const wMax = max(wCoords)
-                normalize(wCoords, wMin, wMax, wScale)
-                const vMin = min(vCoords)
-                const vMax = max(vCoords)
-                normalize(vCoords, vMin, vMax)
-                const time2 = performance.now()
-                console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
-                const uMin = min(uCoords)
-                const uMax = max(uCoords)
-                normalize(uCoords, uMin, uMax, 35)
-            }
-            function integrate7d(f, y0, params, dt, nSteps, wScale=3) {
-                console.log(y0)
-                const time1 = performance.now()
-                let t = 0, y = y0
-                xCoords[0] = y0[0]
-                yCoords[0] = y0[1]
-                zCoords[0] = y0[2]
-                wCoords[0] = y0[3]
-                vCoords[0] = y0[4]
-                uCoords[0] = y0[5]
-                sCoords[0] = y0[6]
-                for (let i = 0; i < nSteps + 1; i++) {
-                    y = rk4Step7d(f, t, y, params, dt);
-                    t += dt;
-                    xCoords[i+1] = y[0]
-                    yCoords[i+1] = y[1]
-                    zCoords[i+1] = y[2]
-                    wCoords[i+1] = y[3]
-                    vCoords[i+1] = y[4]
-                    uCoords[i+1] = y[5]
-                    sCoords[i+1] = y[6]
-                }
-                const wMin = min(wCoords)
-                const wMax = max(wCoords)
-                normalize(wCoords, wMin, wMax, wScale)
-                const vMin = min(vCoords)
-                const vMax = max(vCoords)
-                normalize(vCoords, vMin, vMax)
-                const time2 = performance.now()
-                const uMin = min(uCoords)
-                const uMax = max(uCoords)
-                normalize(uCoords, uMin, uMax, 35)
-                const sMin = min(sCoords)
-                const sMax = max(sCoords)
-                normalize(sCoords, sMin, sMax, 359)
-                console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
-            }
+            
             // drawing attractors
             function draw(Tractor, colors, options) {
                 var {zoom, opacity, width, pointSize} = options
@@ -2014,66 +1762,71 @@
                     }
                     deckConfig.views = [new deck.MapView()]
                 }
-                else if (dim===3) {
-                    layerConfig.id = 'PointCloudLayer'
-                    layerConfig.getPosition = d=>{
-                        if (i < nSteps - 1) {i++}
-                        return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
-                    }
-                    layerConfig.pointSize = pointSize
-                    deckConfig.layers = [new PointCloudLayer(layerConfig)]
-                    deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
-                }
-                else if (dim===4 || dim===5) {
-                    let k = 0
-                    let l = -1
-                    layerConfig.id = 'LineLayer'
-                    layerConfig.getSourcePosition = d=>{
-                        if (i < nSteps - 1) {i++}
-                        return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
-                    }
-                    layerConfig.getTargetPosition = d=>{
-                        if (k < nSteps - 1) {k++}
-                        return [Tractor.Xs[k], Tractor.Ys[k], Tractor.Zs[k]]
-                    }
-                    layerConfig.getWidth = d=>{
-                        if (l < nSteps - 1) {l++}
-                        return (Tractor.Ws[l])**3 + 2
-                    }
-                    deckConfig.layers = [new LineLayer(layerConfig)]
-                    deckConfig.initialViewState = {fov: 0, target: [0,0,0], zoom: zoom}
-                }
-                else if (dim===6 || dim===7) {
-                    let k = -1
-                    let l = -1
-                    let m = -1
-                    layerConfig.id = 'TextLayer'//'PointCloudLayer'
-                    layerConfig.getPosition = d=>{
-                        if (i < nSteps - 1) {i++}
-                        return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
-                    }
-                    const chars = '0123456789abcdefghijklmnopqrstuvwxyz'
-                    layerConfig.getSize = d=>{
-                        if (k < nSteps - 1) {k++}
-                        return (3**(Tractor.Ws[k]) / 6) || 1
-                    }
-                    if (dim===7) {
-                        layerConfig.getAngle = d=>{
-                            if (m < nSteps - 1) {m++}
-                            return Math.round(Tractor.Ss[m])
-                        }
-                    }
-                    layerConfig.sizeUnits = 'meters'
-                    layerConfig.sizeMaxPixels = 30
-                    layerConfig.sizeMinPixels = 5
-                    layerConfig.getText = d => {
-                        l++
-                        return chars[Math.round(Tractor.Us[l % length])]
-                    },
-                    layerConfig.fontSettings = {sdf: false}
-                    deckConfig.layers = [new TextLayer(layerConfig)]
-                    deckConfig.views = [new deck.OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
-                    deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
+                else {
+                  layerConfig.data.attributes = {getPosition: {value: flatXYZ, size: 3}};
+                  if (dim===3) {
+                      layerConfig.id = 'PointCloudLayer'
+                      // layerConfig.getPosition = d=>{
+                      //     if (i < nSteps - 1) {i++}
+                      //     return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
+                      // }
+                      layerConfig.pointSize = pointSize
+                      deckConfig.layers = [new PointCloudLayer(layerConfig)]
+                      deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
+                  }
+                  else if (dim===4 || dim===5) {
+                      let k = 0
+                      let l = -1
+                      layerConfig.id = 'LineLayer'
+                      layerConfig.getSourcePosition = d=>{
+                          if (i < nSteps) {i++}
+                          return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
+                      }
+                      layerConfig.getTargetPosition = d=>{
+                          if (k < nSteps) {k++}
+                          return [Tractor.Xs[k], Tractor.Ys[k], Tractor.Zs[k]]
+                      }
+                      
+                      
+                      // layerConfig.data.attributes.getWidth = {value: Tractor.Ws, size: 1};
+                      // console.log(layerConfig.data)
+                      for (let i = 0; i < nSteps; i++) {
+                        Tractor.Ws[i] = (Tractor.Ws[i]**3 + 2);
+                      }
+                      layerConfig.getWidth = d=>{
+                          if (l < nSteps) {l++}
+                          return Tractor.Ws[l]
+                      }
+                      
+                      deckConfig.layers = [new LineLayer(layerConfig)]
+                      deckConfig.initialViewState = {fov: 0, target: [0,0,0], zoom: zoom}
+                  }
+                  else if (dim===6 || dim===7) {
+                      let k = -1
+                      let l = -1
+                      let m = -1
+                      layerConfig.id = 'TextLayer'
+                      const chars = '0123456789abcdefghijklmnopqrstuvwxyz'
+                      for (let i = 0; i < nSteps; i++) {
+                        Tractor.Ws[i] = (Tractor.Ws[i]**3 / 6) || 1;
+                      }
+                      layerConfig.data.attributes.getSize = {value: Tractor.Ws, size: 1}
+                      if (dim===7) {
+                          layerConfig.data.attributes.getAngle = {value: Tractor.Ss, size: 1}
+                      }
+                      layerConfig.sizeUnits = 'meters'
+                      layerConfig.sizeMaxPixels = 30
+                      layerConfig.sizeMinPixels = 5
+                      layerConfig.getText = d => {
+                          l++
+                          return chars[Math.round(Tractor.Us[l % length])]
+                      },
+                      layerConfig.fontSettings = {sdf: false}
+                      deckConfig.layers = [new TextLayer(layerConfig)]
+                      deckConfig.views = [new deck.OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
+                      deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
+                  }
+                  
                 }
                 if (plot === undefined) {
                     plot = new DeckGL(deckConfig);
@@ -2084,22 +1837,6 @@
                 isEmpty = false
             }
             // helper functions
-            async function getTractorSS() {
-                var reqUrl = 'render'
-                var tractorSpecified = location.href.includes('#')
-                if (tractorSpecified) {
-                    reqUrl = 'render?' + location.href.split('#')[1]
-                }
-                else {
-                    reqUrl = 'render'
-                }
-                const data = await fetch(reqUrl)
-                const bytes = await data.arrayBuffer()
-                const bytearray = new Uint8Array(bytes)
-                var Tractor = tractor.Tractor
-                Tractor = Tractor.decode(bytearray)
-                return Tractor
-            }
             async function getTractorLocal(tractorName=undefined) {
                 const tractorNames = Object.keys(localTractors)
                 const urlOption = location.href.split('#')[1]
@@ -2147,7 +1884,7 @@
                     return Tractor
                 }
                 else if (dim === 4) {
-                    integrate4d(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+                    integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
                     return {
                         Xs: xCoords,
                         Ys: yCoords,
@@ -2157,7 +1894,7 @@
                     }
                 }
                 else if (dim === 5) {
-                    integrate5d(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+                    integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
                     return {
                         Xs: xCoords,
                         Ys: yCoords,
@@ -2168,7 +1905,7 @@
                     }
                 }
                 else if (dim === 6) {
-                    integrate6d(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+                    integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
                     return {
                         Xs: xCoords,
                         Ys: yCoords,
@@ -2180,7 +1917,7 @@
                     }
                 }
                 else if (dim === 7) {
-                    integrate7d(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+                    integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
                     return {
                         Xs: xCoords,
                         Ys: yCoords,
@@ -2204,7 +1941,7 @@
                     nameElem.innerHTML = 'There was an error! Please click "draw attractor" again.'
                     return undefined
                 }
-                var cmap
+                var cmap;
                 if (Object.hasOwn(Tractor, 'Vs')) {
                     cmap = rando(fancyCmaps)
                     for (var i = 0; i < cmap.value.length; i++) {
@@ -2216,80 +1953,6 @@
                     }
                     // console.log({'cmap': cmap.value})
                     var colors = interpRGB(Tractor.Vs, cmap.value)
-                }
-                else if (Tractor.Name==='asdfk') {
-                    const r = new Float64Array(nSteps)
-                    const g = new Float64Array(nSteps)
-                    const b = new Float64Array(nSteps)
-                    const options = new Float64Array([1,2,3,4,5,6])
-                    console.log({options})
-                    const option = options[Math.round(Math.random()*(options.length-1))]
-                    let i = 0
-                    r[i] = 100
-                        g[i] = 100
-                        b[i] = 100
-                        switch (option) {
-                            case 1:
-                                r[i] += 70 + Math.random()*80
-                                break;
-                            case 2:
-                                g[i] += 70 + Math.random()*80
-                                break;
-                            case 3:
-                                b[i] += 70 + Math.random()*80
-                                break;
-                            case 4:
-                                r[i] += 35 + Math.random()*40
-                                g[i] += 35 + Math.random()*40
-                                break;
-                            case 5:
-                                r[i] += 35 + Math.random()*40
-                                b[i] += 35 + Math.random()*40
-                                break;
-                            case 6:
-                                g[i] += 35 + Math.random()*40
-                                b[i] += 35 + Math.random()*40
-                                break;
-                        }
-                    for (let i = 1; i < nSteps; i++) {
-                        const option = options[Math.round(Math.random()*(options.length-1))]
-                        r[i] = 100
-                        g[i] = 100
-                        b[i] = 100
-                        switch (option) {
-                            case 1:
-                                r[i] = r[i-1] + Math.random()*100
-                                break;
-                            case 2:
-                                g[i] = g[i-1] + Math.random()*100
-                                break;
-                            case 3:
-                                b[i] = b[i-1] + Math.random()*100
-                                break;
-                            case 4:
-                                r[i] = r[i-1] + Math.random()*100
-                                g[i] = g[i-1] + Math.random()*100
-                                break;
-                            case 5:
-                                r[i] = r[i-1] + Math.random()*100
-                                b[i] = b[i-1] + Math.random()*100
-                                break;
-                            case 6:
-                                g[i] = g[i-1] + Math.random()*100
-                                b[i] = b[i-1] + Math.random()*100
-                                break;
-                        }
-                        if (r[i] > 255) {
-                            r[i] -= 255
-                        }
-                        if (g[i] > 255) {
-                            g[i] -= 255
-                        }
-                        if (g[i] > 255) {
-                            g[i] -= 255
-                        }}
-                    var colors = {r,g,b}
-                    console.log({colors})
                 }
                 else {
                     var cmap = rando(cmaps)
