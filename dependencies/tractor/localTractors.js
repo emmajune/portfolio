@@ -348,11 +348,10 @@ const localTractors = {
             ]
         },
         params: ()=>{
-            params = [
+            return [
                 .5 + rando(),
                 .5 + rando()
             ]
-            return params
         },
     init: d=>{
             const rand = rando()*2 - 1
