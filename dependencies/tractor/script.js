@@ -165,7 +165,7 @@ async function getMergedImg() {
     }
     const srcs = []
     const imgs = document.querySelectorAll('#deckgl_container img')
-    for (i = 1; i < imgs.length; i++) {
+    for (let i = 1; i < imgs.length; i++) {
         srcs.push(imgs[i].src)
     }
     return await mergeImages(srcs)
