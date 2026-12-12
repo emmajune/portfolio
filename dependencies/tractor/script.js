@@ -589,4 +589,4 @@ document.getElementById('downloadButton').addEventListener('click', async () => 
     URL.revokeObjectURL(link.href);
 });
 createTractor()
-document.getElementById('create').onclick = ()=>condishMoveToBg(); createTractor()
+document.getElementById('create').onclick = ()=>{condishMoveToBg(); createTractor()}
