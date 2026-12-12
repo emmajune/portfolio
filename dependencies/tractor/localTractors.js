@@ -1,25 +1,3 @@
-const externalDrawOptions = {
-    'tsucs': {zoom: 2},
-    'newton': {zoom: 9},
-    'liu_chen': {zoom: 5},
-    'finance': {zoom: 5.5},
-    'lorenz': {zoom: 1},
-    'li': {zoom: 0},
-    'yu': {zoom: 4, opacity: .1},
-    'pickover': {zoom: 9, opacity: .05},
-    'qi_chen': {zoom: 1},
-    'celi': {width: 2, zoom: 3},
-    'knisbacher': {opacity: .05},
-    'four_wing': {width: 2},
-    'mamat': {zoom: 3},
-    'hu': {zoom: 2},
-    'hala': {zoom: 3},
-    'rucklidge': {zoom: 5},
-    'rab_fab': {width: 2},
-    'lorenz84': {width: 2},
-    'bouali2': {width: 10}
-}
-
 const localTractors = {
     //2d attractors
     juan: {
@@ -41,13 +19,13 @@ const localTractors = {
             var exp = rando([2,3,4,5,7]).value
             return [
             -0.7623860293700191 + rando()*exp/600,
-            -0.6638578730949067 + Math.random()*exp/600,
-            1.8167801002094635 + Math.random()*exp/4000,
-            -2.7677186549504844 + Math.random()*exp/600,
-            2 + Math.random()/10,
+            -0.6638578730949067 + rando()*exp/600,
+            1.8167801002094635 + rando()*exp/4000,
+            -2.7677186549504844 + rando()*exp/600,
+            2 + rando()/10,
             exp
         ]},
-        init: [Math.random()/50, Math.random()/50],
+        init: [rando()/50, rando()/50],
         dim: 2,
         drawOptions: {
             opacity: 1,
@@ -69,12 +47,12 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            (-1.24458046630025 - .5) + Math.random(),
-            (-1.25191834103316 - .5) + Math.random(),
-            (-1.81590817030519 - .5) + Math.random(),
-            (-1.90866735205054 - .5) + Math.random()
+            (-1.24458046630025 - .5) + rando(),
+            (-1.25191834103316 - .5) + rando(),
+            (-1.81590817030519 - .5) + rando(),
+            (-1.90866735205054 - .5) + rando()
         ],
-        init: ()=>[(Math.random()-.5)*7, (Math.random()-.5)*7],
+        init: ()=>[(rando()-.5)*7, (rando()-.5)*7],
         dim: 2,
         drawOptions: {
             opacity: 1,
@@ -108,15 +86,15 @@ const localTractors = {
                 [-1.8, -2, -.5, -.9]]
             const preset = rando(presets).value
             return [
-                preset[0] + Math.random()*.07,
-                preset[1] + Math.random()*.07,
-                preset[2]*(Math.random()*.01 + .995),
-                preset[3]*(Math.random()*.01 + .995),
-                1 + Math.random()*.02 - .01,
-                1 + Math.random()*.02 - .01
+                preset[0] + rando()*.07,
+                preset[1] + rando()*.07,
+                preset[2]*(rando()*.01 + .995),
+                preset[3]*(rando()*.01 + .995),
+                1 + rando()*.02 - .01,
+                1 + rando()*.02 - .01
             ]
         },
-        init: d=>[(Math.random()*2-1)*660, (Math.random()*2-1)*600],
+        init: d=>[(rando()*2-1)*660, (rando()*2-1)*600],
         dim: 2,
         drawOptions: {
             opacity: 1,
@@ -141,10 +119,10 @@ const localTractors = {
         },
         params: ()=>[
             rando([.7,.8,.9/*,1*/]).value,
-            .2 + Math.random()*.25,
-            6 + Math.random()*5,
-            1 + Math.random()*.001,
-            1 + Math.random()*2
+            .2 + rando()*.25,
+            6 + rando()*5,
+            1 + rando()*.001,
+            1 + rando()*2
         ],
         init: d=>[1, 1, 1],
         dim: 2,
@@ -154,30 +132,6 @@ const localTractors = {
             width: .1
         },
         source: 'https://sequelaencollection.home.blog/2d-chaotic-attractors/' //slightly modified
-    },
-    cathala: {
-        system: (state, params) => {
-            const x = state[0]
-            const y = state[1]
-            const a = params[0]
-            const b = params[1]
-            return [
-                a*x + y, 
-                b + x**2
-            ]
-        },
-        params: ()=>[
-            .5 + rando(1,3)*.1 + rando()*.0006,
-            -.8 - rando([0,5]).value*.01
-        ],
-        init: d=>[-.6 + rando()*1.2, -.6 + rando()*1.2, -.6 + rando()*1.2],
-        dim: 2,
-        drawOptions: {
-            opacity: 1,
-            zoom: 0,
-            width: .1
-        },
-        source: 'http://www.3d-meier.de/'
     },
     hopalong: {
         system: (state, params) => {
@@ -192,14 +146,14 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            .5 + Math.random()*20,// + Math.random()*.5,
-            .1 + Math.random()*20,//Math.random()*.49 + .01,
-            .1 + Math.random()*20//Math.random()*.7
+            .5 + rando()*20,// + rando()*.5,
+            .1 + rando()*20,//rando()*.49 + .01,
+            .1 + rando()*20//rando()*.7
         ],
         init: d=>[
-            0,//(Math.random()*2 - 1)*2,
-            0,//(Math.random()*2 - 1)*2,
-            0//(Math.random()*2 - 1)*2
+            0,//(rando()*2 - 1)*2,
+            0,//(rando()*2 - 1)*2,
+            0//(rando()*2 - 1)*2
         ],
         dim: 2,
         drawOptions: {
@@ -221,12 +175,12 @@ const localTractors = {
             ]
         },
         params: ()=>[//2,2.6
-            1.68 + Math.random()*.92,
-            2.999 + Math.random()*.002//3.0015
+            1.68 + rando()*.92,
+            2.999 + rando()*.002//3.0015
         ],
         init: d=>[
-            Math.random()*.5 + .01,
-            Math.random()*.5 + .01
+            rando()*.5 + .01,
+            rando()*.5 + .01
         ],
         dim: 2,
         drawOptions: {
@@ -254,13 +208,13 @@ const localTractors = {
         params: ()=>{
             const preset = rando([-.86, -.78, .04, .08, .15, .19, .24, .3]).value
             return [
-                preset + Math.random()*.000002,
-                1 - Math.random()*.000002
+                preset + rando()*.000002,
+                1 - rando()*.000002
             ]
         },
         init: d=>[
-            -2 + Math.random()*.000002,
-            3 - Math.random()*.000002
+            -2 + rando()*.000002,
+            3 - rando()*.000002
         ],
         dim: 2,
         drawOptions: {
@@ -291,13 +245,13 @@ const localTractors = {
             //.27886693303086246, .2687044774880818, .2540464049418339, .2745366172456543
             const option = rando([1,2,3]).value
             if (option===1) {
-                var param = -.9 + Math.random()*.8
+                var param = -.9 + rando()*.8
             }
             else if (option===2) {
-                var param = .1 + Math.random()*.14
+                var param = .1 + rando()*.14
             }
             else if (option===3) {
-                var param = .3 + Math.random()*.19
+                var param = .3 + rando()*.19
             }
             return [
                 param,
@@ -305,8 +259,8 @@ const localTractors = {
             ]
         },
         init: d=>[
-            -2 + Math.random()*.0001,
-            3 - Math.random()*.0001
+            -2 + rando()*.0001,
+            3 - rando()*.0001
         ],
         dim: 2,
         drawOptions: {
@@ -329,13 +283,13 @@ const localTractors = {
         },
         params: ()=>{
             return [
-                -Math.random()*.005,
-                -.22 - Math.random()*.63
+                -rando()*.005,
+                -.22 - rando()*.63
             ]
         },
         init: d=>[
-            -10 + Math.random()*20,
-            -10 + Math.random()*20
+            -10 + rando()*20,
+            -10 + rando()*20
         ],
         dim: 2,
         drawOptions: {
@@ -357,8 +311,8 @@ const localTractors = {
             return [xx, yy]
         },
         params: ()=>{
-            const baseRand = 64*Math.random() + 1
-            params = [
+            const baseRand = 64*rando() + 1
+            const params = [
                 baseRand,
                 baseRand/1.5,
                 baseRand*1.5
@@ -367,7 +321,7 @@ const localTractors = {
             return params
         },
     init: d=>{
-        const baseRand = Math.random()*2 - 1
+        const baseRand = rando()*2 - 1
         return [
             baseRand*5,
             baseRand*5
@@ -395,13 +349,13 @@ const localTractors = {
         },
         params: ()=>{
             params = [
-                .5 + Math.random(),
-                .5 + Math.random()
+                .5 + rando(),
+                .5 + rando()
             ]
             return params
         },
     init: d=>{
-            const rand = Math.random()*2 - 1
+            const rand = rando()*2 - 1
             return [
                 rand*10,
                 rand*10
@@ -431,12 +385,12 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            10*(Math.random()*.6 + .7),
-            28*(Math.random()*.6 + .7),
-            8/3*(Math.random()*.6 + .7)
+            10*(rando()*.6 + .7),
+            28*(rando()*.6 + .7),
+            8/3*(rando()*.6 + .7)
         ],
         init: ()=>[
-            Math.random(), Math.random(), Math.random()
+            rando(), rando(), rando()
         ],
         dim: 3,
         drawOptions: {
@@ -459,13 +413,13 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            1.89*(Math.random()*.05 + .975),
-            4*(Math.random()*.0075 + .9375)
+            1.89*(rando()*.05 + .975),
+            4*(rando()*.0075 + .9375)
         ],
         init: ()=>[
-            -1.48*(Math.random()*.6 + .7),
-            -1.51*(Math.random()*.6 + .7),
-            2.04*(Math.random()*.6 + .7)
+            -1.48*(rando()*.6 + .7),
+            -1.51*(rando()*.6 + .7),
+            2.04*(rando()*.6 + .7)
         ],
         dim: 3,
         drawOptions: {
@@ -492,14 +446,14 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            0.2 * (Math.random()*.01 + .995),
-            -0.01 * (Math.random()*.01 + .995),
-            1.0 * (Math.random()*.01 + .995),
-            -0.4 * (Math.random()*.01 + .995),
-            -1.0 * (Math.random()*.01 + .995),
-            -1.0 * (Math.random()*.01 + .995)
+            0.2 * (rando()*.01 + .995),
+            -0.01 * (rando()*.01 + .995),
+            1.0 * (rando()*.01 + .995),
+            -0.4 * (rando()*.01 + .995),
+            -1.0 * (rando()*.01 + .995),
+            -1.0 * (rando()*.01 + .995)
         ],
-        init: d=>[.5*(Math.random()-.5)*10,.1*(Math.random()-.5)*10,.1*(Math.random()-.5)*10],
+        init: d=>[.5*(rando()-.5)*10,.1*(rando()-.5)*10,.1*(rando()-.5)*10],
         dim: 3,
         drawOptions: {},
         dt: .035
@@ -519,14 +473,14 @@ const localTractors = {
     //         ]
     //     },
     //     params: ()=>[
-    //         .1 + Math.random()*.25,
-    //         .2 + Math.random()*.1,
-    //         5 * (Math.random()*.1 + .95)
+    //         .1 + rando()*.25,
+    //         .2 + rando()*.1,
+    //         5 * (rando()*.1 + .95)
     //     ],
     //     init: ()=>[
-    //         .25 + Math.random(),
-    //         .1  + Math.random(),
-    //         .65 + Math.random()
+    //         .25 + rando(),
+    //         .1  + rando(),
+    //         .65 + rando()
     //     ],
     //     dim: 3,
     //     drawOptions: {
@@ -549,12 +503,12 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            (Math.random()>.5) ? 2.8 + Math.random()*.2 : 1.1 + Math.random()*.1
+            (rando()>.5) ? 2.8 + rando()*.2 : 1.1 + rando()*.1
         ],
         init: ()=>[
-            10 - Math.random()*20,
-            Math.random()*10,
-            Math.random()*10
+            10 - rando()*20,
+            rando()*10,
+            rando()*10
         ],
         dim: 3,
         drawOptions: {
@@ -583,10 +537,10 @@ const localTractors = {
         },
         params: ()=>[
             3,
-            2 + Math.random()*.7,
-            1.7 + Math.random()*1.3,
-            1 + Math.random()*2,
-            8 + Math.random()
+            2 + rando()*.7,
+            1.7 + rando()*1.3,
+            1 + rando()*2,
+            8 + rando()
         ],
         init: [1.1,2.1,-2],
         dim: 3,
@@ -610,9 +564,9 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            .8 + Math.random()*.1,
-            -.2 + Math.random()*.35,
-            1.3 + Math.random()*1.3
+            .8 + rando()*.1,
+            -.2 + rando()*.35,
+            1.3 + rando()*1.3
         ],
         init: [.3,.2,.1],
         dt: .1,
@@ -639,13 +593,13 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            1.95*(Math.random()*.08 + .94),
+            1.95*(rando()*.08 + .94),
             0.85,
-            1.8 + Math.random()*.05,
-            0.9 - Math.random()*.4,
-            1.28 + Math.random()*.05,
-            1.8*(Math.random()*.2 + .9),
-            2.8 + Math.random()*.025
+            1.8 + rando()*.05,
+            0.9 - rando()*.4,
+            1.28 + rando()*.05,
+            1.8*(rando()*.2 + .9),
+            2.8 + rando()*.025
         ],
         init: [.3,.2,.1],
         dt: .18,
@@ -673,14 +627,14 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            1.41039*(Math.random()*.0000002 + .9999999),
-            .670108*(Math.random()*.0000002 + .9999999),
-            2.426585*(Math.random()*.0002 + .9999),
-            .3*(Math.random()*.000002 + .999999),
-            .553378*(Math.random()*.00000002 + .99999999),
-            3.3*(Math.random()*.002 + .999),
-            2.135518*(Math.random()*.00000002 + .99999999),
-            1.215326*(Math.random()*.00000002 + .99999999)
+            1.41039*(rando()*.0000002 + .9999999),
+            .670108*(rando()*.0000002 + .9999999),
+            2.426585*(rando()*.0002 + .9999),
+            .3*(rando()*.000002 + .999999),
+            .553378*(rando()*.00000002 + .99999999),
+            3.3*(rando()*.002 + .999),
+            2.135518*(rando()*.00000002 + .99999999),
+            1.215326*(rando()*.00000002 + .99999999)
         ],
         init: [.3,.2,.1],
         dt: .1,
@@ -710,13 +664,13 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            1.95*(Math.random()*.08 + .94),
-            0.85*(Math.random()*.08 + .94),
-            1.8 + Math.random()*.05,
-            0.9 - Math.random()*.4,
-            1.28 + Math.random()*.05,
-            1.8*(Math.random()*.4 + .8),
-            2.8*(Math.random()*.4 + .8)
+            1.95*(rando()*.08 + .94),
+            0.85*(rando()*.08 + .94),
+            1.8 + rando()*.05,
+            0.9 - rando()*.4,
+            1.28 + rando()*.05,
+            1.8*(rando()*.4 + .8),
+            2.8*(rando()*.4 + .8)
         ],
         init: [.3,.2,.1],
         dt: .18,
@@ -739,11 +693,11 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            2.7 + Math.random()*.1851,
-            3.2 - Math.random()*.1,
-            1.6 + Math.random()*.9
+            2.7 + rando()*.1851,
+            3.2 - rando()*.1,
+            1.6 + rando()*.9
         ],
-        init: [Math.random()*1 + .5, Math.random()*1 + .5, Math.random()*1 + .5],
+        init: [rando()*1 + .5, rando()*1 + .5, rando()*1 + .5],
         dt: .01,
         dim: 3,
         drawOptions: {
@@ -769,9 +723,9 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            10 + Math.random()*5,
-            10 + Math.random()*5,
-            3 + Math.random()*5
+            10 + rando()*5,
+            10 + rando()*5,
+            3 + rando()*5
         ],
         dt: () => 0.001,
         wScale: 5.5,
@@ -808,21 +762,21 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            50 + Math.random()*5,
-            24 + Math.random()*5,
-            13 + Math.random()*5,
-            8 + Math.random()*5,
-            33 + Math.random()*5,
-            30 + Math.random()*5
+            50 + rando()*5,
+            24 + rando()*5,
+            13 + rando()*5,
+            8 + rando()*5,
+            33 + rando()*5,
+            30 + rando()*5
         ],
         dt: () => 0.00001,
         wScale: 3.5,
         dim: 4,
         init: ()=>[
-            5 - Math.random()*10,
-            5 - Math.random()*10,
-            5 - Math.random()*10,
-            5 - Math.random()*10
+            5 - rando()*10,
+            5 - rando()*10,
+            5 - rando()*10,
+            5 - rando()*10
         ],
         drawOptions: {
             opacity: .1,
@@ -849,20 +803,20 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            4*(Math.random() + .5) * 3,
-            1*(Math.random() + .5) * 3,
-            1*(Math.random() + .5) * 3,
-            6.75*(Math.random() + .5) * 3,
-            2*(Math.random() + .5) *3
+            4*(rando() + .5) * 3,
+            1*(rando() + .5) * 3,
+            1*(rando() + .5) * 3,
+            6.75*(rando() + .5) * 3,
+            2*(rando() + .5) *3
         ],
         dt: () => 0.001,
         wScale: 3.5,
         dim: 4,
         init: ()=>[
-            Math.random()*20 - 10,
-            Math.random()*20 - 10,
-            Math.random()*20 - 10,
-            Math.random()*20 - 10
+            rando()*20 - 10,
+            rando()*20 - 10,
+            rando()*20 - 10,
+            rando()*20 - 10
         ],
         drawOptions: {
             opacity: .2,
@@ -883,17 +837,17 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            .4 + Math.random()*9.6,
-            Math.random()*2
+            .4 + rando()*9.6,
+            rando()*2
         ],
         dt: () => 0.01,
         wScale: 3.5,
         dim: 4,
         init: ()=>[
-            Math.random() + .1,
-            Math.random() + .1, 
-            Math.random() + .1, 
-            Math.random() + .1
+            rando() + .1,
+            rando() + .1, 
+            rando() + .1, 
+            rando() + .1
         ],
         drawOptions: {
             opacity: .05,
@@ -914,17 +868,17 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            Math.random()*3 + .2,
-            Math.random()*3 + .2
+            rando()*3 + .2,
+            rando()*3 + .2
         ],
         dt: () => 0.001,
         wScale: 3.5,
         dim: 4,
         init: ()=>[
-            Math.random()*.1 + .2,
-            Math.random()*.1 + .2, 
-            Math.random()*.1 + .2, 
-            Math.random()*.1 + .2
+            rando()*.1 + .2,
+            rando()*.1 + .2, 
+            rando()*.1 + .2, 
+            rando()*.1 + .2
         ],
         drawOptions: {
             opacity: .2,
@@ -954,28 +908,28 @@ const localTractors = {
             var a
             switch(rando([1,2,3,4]).value) {
                 case 1:
-                    a = -7 + Math.random()*6
+                    a = -7 + rando()*6
                     break;
                 case 2:
-                    a = -12 + Math.random()
+                    a = -12 + rando()
                     break;
                 case 3:
-                    a = .1 + Math.random()*2.9
+                    a = .1 + rando()*2.9
                     break;
                 case 4:
-                    a = 5 + Math.random()
+                    a = 5 + rando()
                     break;
             } 
             return [
                 a,
-                8*(.6 + Math.random()*.7)
+                8*(.6 + rando()*.7)
             ]
         },
         dt: () => 0.00005,
         wScale: 3.5,
         dim: 5,
         init: ()=>[
-            6*Math.random(), 6*Math.random(), 6*Math.random(), 6*Math.random(), 6*Math.random()
+            6*rando(), 6*rando(), 6*rando(), 6*rando(), 6*rando()
         ],
         drawOptions: {
             opacity: .025,
@@ -1007,24 +961,24 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            10*(Math.random()*.9 + .2),
-            56 + Math.random()*8,
-            20 + Math.random(),
-            15*(Math.random()*.9 + .2),
-            36 + Math.random()*8,
-            1*(Math.random()*.9 + .2),
-            49.5 + Math.random()*2.5,
-            6 + Math.random()*5
+            10*(rando()*.9 + .2),
+            56 + rando()*8,
+            20 + rando(),
+            15*(rando()*.9 + .2),
+            36 + rando()*8,
+            1*(rando()*.9 + .2),
+            49.5 + rando()*2.5,
+            6 + rando()*5
         ],
         dt: () => 0.00005,
         wScale: 3.5,
         dim: 5,
         init: ()=>[
-            (Math.random()-.5)*20,
-            (Math.random()-.5)*20,
-            (Math.random()-.5)*20,
-            (Math.random()-.5)*20,
-            (Math.random()-.5)*20
+            (rando()-.5)*20,
+            (rando()-.5)*20,
+            (rando()-.5)*20,
+            (rando()-.5)*20,
+            (rando()-.5)*20
         ],
         drawOptions: {
             opacity: .1,
@@ -1053,10 +1007,10 @@ const localTractors = {
             return result
         },
         params: ()=>[
-            0 + Math.random()*.2,
-            0 + Math.random()*.2,
-            .1 + Math.random()*.2,
-            0 + Math.random()*.02
+            0 + rando()*.2,
+            0 + rando()*.2,
+            .1 + rando()*.2,
+            0 + rando()*.02
         ],
         dt: () => 0.01,
         vScale: 30,
@@ -1075,71 +1029,6 @@ const localTractors = {
         source: 'https://xuebao.sjtu.edu.cn/sjtu_en/EN/abstract/abstract42996.shtml'
     },
     //6d attractors
-    mehdi_ali: {
-        system: (state, params) => {
-            const x = state[0]
-            const y = state[1]
-            const z = state[2]
-            const w = state[3]
-            const v = state[4]
-            const u = state[5]
-            const a = params[0]
-            const b = params[1]
-            const c = params[2]
-            const d = params[3]
-            const e = params[4]
-            const f = params[5]
-            const g = params[6]
-            const h = params[7]
-            const i = params[8]
-            const j = params[9]
-            const k = params[10]
-            const l = params[11]
-            const result = [
-                -a*x + b*y + c*w - d*v,
-                e*x - f*x*z - g*e**v/*?*/,
-                -h*z + x*y + i*v,
-                -w - y*z - g*v,
-                x + j*y - i*z,
-                k*x - l*u - j*z*w
-            ]
-            return result
-        },
-        params: ()=>{
-            const params = [
-                9 + Math.random(),
-                .75 + Math.random()/3,
-                .07 + Math.random()*.05,
-                .1 + Math.random()/3,
-                15 + Math.random()*15,// + Math.random()*32,//5
-                2.5,
-                1 + Math.random()*6,
-                3,
-                .5,
-                2.8 + Math.random()*2.3,
-                15,
-                25
-            ]
-            console.log({params})
-            return params
-        },
-        dt: () => 0.004,
-        vScale: 3,
-        dim: 6,
-        init: ()=>[
-            0.0539309*(.9995 + Math.random()*.001),
-            -0.0367507*(.9995 + Math.random()*.001),
-            -0.186144*(.9995 + Math.random()*.001), 
-            5.55766*(.9995 + Math.random()*.001),
-            -1.1129*(.9995 + Math.random()*.001),
-            0.365758*(.9995 + Math.random()*.001)
-        ],
-        drawOptions: {
-            opacity: .4,
-            zoom: 0
-        },
-        source: 'https://ieeexplore.ieee.org/document/8950634'
-    },
     LDS: {
         system: (state, params) => {
             const x = state[0]
@@ -1167,13 +1056,13 @@ const localTractors = {
         },
         params: ()=>{
             const params = [
-                9 + Math.random()*1.5,
-                5 + Math.random()*1.5,
-                20 + Math.random()*5.5,
-                -2 - Math.random()*17,
-                .25 + Math.random()*4.25,
-                3.5 + 3.5*Math.random(),
-                1 + Math.random()*32
+                9 + rando()*1.5,
+                5 + rando()*1.5,
+                20 + rando()*5.5,
+                -2 - rando()*17,
+                .25 + rando()*4.25,
+                3.5 + 3.5*rando(),
+                1 + rando()*32
             ]
             return params
         },
@@ -1181,13 +1070,13 @@ const localTractors = {
         wScale: 3.5,
         dim: 6,
         init: ()=>[
-            3 - Math.random()*6,
-            3 - Math.random()*6,
-            3 - Math.random()*6,
-            3 - Math.random()*6,
-            3 - Math.random()*6,
-            3 - Math.random()*6,
-            3 - Math.random()*6
+            3 - rando()*6,
+            3 - rando()*6,
+            3 - rando()*6,
+            3 - rando()*6,
+            3 - rando()*6,
+            3 - rando()*6,
+            3 - rando()*6
         ],
         drawOptions: {
             opacity: .4,
@@ -1225,14 +1114,14 @@ const localTractors = {
         },
         params: ()=>{
             const params = [
-                9.5 + Math.random(),
-                (6 + Math.random()*4)/3,
-                15 + Math.random()*17,
-                -6*Math.random(),
-                4 + Math.random()*8,
-                1 + Math.random()*3,
-                1 + Math.random()*5,
-                Math.random()*.64 + .1
+                9.5 + rando(),
+                (6 + rando()*4)/3,
+                15 + rando()*17,
+                -6*rando(),
+                4 + rando()*8,
+                1 + rando()*3,
+                1 + rando()*5,
+                rando()*.64 + .1
             ]
             return params
         },
@@ -1240,13 +1129,13 @@ const localTractors = {
         wScale: 3.5,
         dim: 7,
         init: ()=>[
-            -40 + Math.random()*120,
-            -40 + Math.random()*120,
-            -40 + Math.random()*120,
-            -40 + Math.random()*120,
-            -40 + Math.random()*120,
-            -40 + Math.random()*120,
-            -40 + Math.random()*120
+            -40 + rando()*120,
+            -40 + rando()*120,
+            -40 + rando()*120,
+            -40 + rando()*120,
+            -40 + rando()*120,
+            -40 + rando()*120,
+            -40 + rando()*120
         ],
         drawOptions: {
             opacity: .4,
@@ -1255,3 +1144,4 @@ const localTractors = {
         source: 'https://link.springer.com/article/10.1007/s12652-020-01896-1'
     },
 }
+export default localTractors;

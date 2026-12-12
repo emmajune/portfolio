@@ -1,7 +1,10 @@
 // constants
-const {DeckGL, LineLayer, PointCloudLayer, CollisionFilterExtension, ScatterplotLayer, TextLayer} = deck;
+import localTractors from "./localTractors.js";
+// import deviceProps from "../devProps.mjs"
+const {Deck, LineLayer, PointCloudLayer, ScatterplotLayer, TextLayer} = deck;
 const nSteps = 1000000
 // globals
+
 const xCoords = new Float64Array(nSteps+1)
 const yCoords = new Float64Array(nSteps+1)
 const zCoords = new Float64Array(nSteps+1)
@@ -77,7 +80,7 @@ function interpRGB(nVals, colors) {
     const rMap = new Float64Array(mLength)
     const gMap= new Float64Array(mLength)
     const bMap = new Float64Array(mLength)
-    for (i = 0; i<colors.length; i++) {
+    for (let i = 0; i<colors.length; i++) {
         rMap[i] = colors[i][0]
         gMap[i] = colors[i][1]
         bMap[i] = colors[i][2]
@@ -86,7 +89,7 @@ function interpRGB(nVals, colors) {
     const r = new Float64Array(nVLen)
     const g = new Float64Array(nVLen)
     const b = new Float64Array(nVLen)
-    for (i = 0; i<nVLen; i++) {
+    for (let i = 0; i<nVLen; i++) {
         const nVal = nVals[i]
         if (nVal===0) {
             r[i] = rMap[0]
@@ -156,14 +159,6 @@ function condishMoveToBg() {
         moveToBg()
     }
 }
-function erase() {
-    bgLayers = document.querySelectorAll('#deckgl_container img')
-    for (i = 0; i < bgLayers.length; i++) {
-        bgLayers[i].remove()
-    }
-    plot.setProps({layers: []})
-    isEmpty = true
-}
 async function getMergedImg() {
     if (!isEmpty) {
         moveToBg()
@@ -183,13 +178,31 @@ function solve2d(f, init, params, nSteps) {
     xCoords[0] = init[0]
     yCoords[0] = init[1]
     var state
-    for (i = 0; i < nSteps; i++) {
+    for (let i = 0; i < nSteps; i++) {
         state = f([xCoords[i], yCoords[i]], params)
         xCoords[i+1] = state[0]
         yCoords[i+1] = state[1]
     }
 }
-first = 0
+
+function solve4d(f, init, params, nSteps) {
+    if (typeof init === 'function') {
+        init = init()
+    }
+    xCoords[0] = init[0]
+    yCoords[0] = init[1]
+    zCoords[0] = init[2]
+    uCoords[0] = init[3]
+    var state
+    for (i = 0; i < nSteps; i++) {
+        state = f([xCoords[i], yCoords[i], zCoords[i], uCoords[i]], params)
+        xCoords[i+1] = state[0]
+        yCoords[i+1] = state[1]
+        zCoords[i+1] = state[2]
+        uCoords[i+1] = state[3]
+    }
+}
+var first = 0
 function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     const time1 = performance.now()
     const degree = allAxes.length;
@@ -245,8 +258,8 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
         }
     }
     if (degree > 3) {
-        wMin = min(wCoords)
-        wMax = max(wCoords)
+        var wMin = min(wCoords)
+        var wMax = max(wCoords)
         normalize(wCoords, wMin, wMax, 3)
     }
     if (degree > 4) {
@@ -272,7 +285,7 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     const time2 = performance.now()
     console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
 }
-
+var center;
 // drawing attractors
 function draw(Tractor, colors, options) {
     var {zoom, opacity, width, pointSize} = options
@@ -314,10 +327,8 @@ function draw(Tractor, colors, options) {
         controller: true,
         layers: [layer],
         views: [new deck.OrbitView()],
-        // deviceProps: {
-        //     type: 'webgpu',
-        //     adapters: [webgpuAdapter]
-        // }
+        parent: deckgl_container
+        // deviceProps: deviceProps
     } 
     if (dim===2) {
         if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {
@@ -332,7 +343,6 @@ function draw(Tractor, colors, options) {
         }
         else if(Tractor.Name === 'popcorn') {
             const xMin = min(Tractor.Xs)
-            const xMax = max(Tractor.Xs)
             normalize(Tractor.Xs, xMin)
             const yMin = min(Tractor.Ys)
             const yMax = max(Tractor.Ys)
@@ -421,7 +431,7 @@ function draw(Tractor, colors, options) {
         
     }
     if (plot === undefined) {
-        plot = new DeckGL(deckConfig);
+        plot = new Deck(deckConfig);
     }
     else {
         plot.setProps(deckConfig)
@@ -455,73 +465,86 @@ async function getTractorLocal(tractorName=undefined) {
         dt = .01
     }
     const dim = tractorInfo.dim
-    if (dim === 2) {
-        solve2d(tractorInfo.system, init, tractorInfo.params(), nSteps)
+    if (tractorName != 'moire') {
+        if (dim === 2) {
+            solve2d(tractorInfo.system, init, tractorInfo.params(), nSteps)
+            return {
+                Xs: xCoords,
+                Ys: yCoords,
+                Name: tractorName
+            }
+        }
+        else if (dim === 3) {
+            console.log(tractorInfo.system)
+            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
+            const Tractor = {
+                Xs: xCoords,
+                Ys: yCoords,
+                Zs: zCoords,
+                Name: tractorName
+            }
+            // console.log(Tractor)
+            return Tractor
+        }
+        else if (dim === 4) {
+            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+            return {
+                Xs: xCoords,
+                Ys: yCoords,
+                Zs: zCoords,
+                Ws: wCoords,
+                Name: tractorName
+            }
+        }
+        else if (dim === 5) {
+            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+            return {
+                Xs: xCoords,
+                Ys: yCoords,
+                Zs: zCoords,
+                Ws: wCoords,
+                Vs: vCoords,
+                Name: tractorName
+            }
+        }
+        else if (dim === 6) {
+            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+            return {
+                Xs: xCoords,
+                Ys: yCoords,
+                Zs: zCoords,
+                Ws: wCoords,
+                Vs: vCoords,
+                Us: uCoords,
+                Name: tractorName
+            }
+        }
+        else if (dim === 7) {
+            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+            return {
+                Xs: xCoords,
+                Ys: yCoords,
+                Zs: zCoords,
+                Ws: wCoords,
+                Vs: vCoords,
+                Us: uCoords,
+                Ss: sCoords,
+                Name: tractorName
+            }
+        }
+    }
+    else {
+        solve4d(tractorInfo.system, init, tractorInfo.params, nSteps)
         return {
             Xs: xCoords,
             Ys: yCoords,
-            Name: tractorName
-        }
-    }
-    else if (dim === 3) {
-        console.log(tractorInfo.system)
-        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
-        const Tractor = {
-            Xs: xCoords,
-            Ys: yCoords,
             Zs: zCoords,
-            Name: tractorName
-        }
-        // console.log(Tractor)
-        return Tractor
-    }
-    else if (dim === 4) {
-        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-        return {
-            Xs: xCoords,
-            Ys: yCoords,
-            Zs: zCoords,
-            Ws: wCoords,
-            Name: tractorName
-        }
-    }
-    else if (dim === 5) {
-        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-        return {
-            Xs: xCoords,
-            Ys: yCoords,
-            Zs: zCoords,
-            Ws: wCoords,
-            Vs: vCoords,
-            Name: tractorName
-        }
-    }
-    else if (dim === 6) {
-        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-        return {
-            Xs: xCoords,
-            Ys: yCoords,
-            Zs: zCoords,
-            Ws: wCoords,
-            Vs: vCoords,
             Us: uCoords,
             Name: tractorName
-        }
-    }
-    else if (dim === 7) {
-        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-        return {
-            Xs: xCoords,
-            Ys: yCoords,
-            Zs: zCoords,
-            Ws: wCoords,
-            Vs: vCoords,
-            Us: uCoords,
-            Ss: sCoords,
-            Name: tractorName
-        }
+        };
     }
 }
+var Tractor;
 async function createTractor() {
     var time1 = performance.now()
     Tractor = await getTractorLocal()//await getTractorSS()
@@ -548,7 +571,7 @@ async function createTractor() {
     }
     else {
         var cmap = rando(cmaps)
-        var colors = quantizeRGB(cmap.value, 1000000)
+        var colors = quantizeRGB(cmap.value, nSteps)
     }
     nameElem.innerHTML = `${capitalize(name)} attractor (${2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss')}d), "${(cmap?.key || ' !! <3')}" colormap`
     draw(Tractor, colors, localTractors[name].drawOptions)
@@ -566,3 +589,4 @@ document.getElementById('downloadButton').addEventListener('click', async () => 
     URL.revokeObjectURL(link.href);
 });
 createTractor()
+document.getElementById('create').onclick = ()=>condishMoveToBg(); createTractor()
