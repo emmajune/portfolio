@@ -552,8 +552,7 @@ async function createTractor() {
     var name = Tractor.Name
     const nameElem = document.getElementById('name')
     if (Tractor.Xs.includes(Infinity) || Tractor.Xs.includes(-Infinity) || Tractor.Xs.includes(NaN)) {
-        console.log(`please try again -- there was a server-side error generating the ${name} attractor.`)
-        nameElem.innerHTML = 'There was an error! Please click "draw attractor" again.'
+        nameElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`
         return undefined
     }
     var cmap;
