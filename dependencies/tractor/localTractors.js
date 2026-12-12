@@ -932,44 +932,6 @@ const localTractors = {
         },
         source: 'www.sciencedirect.com/science/article/pii/S0960077918305289#eqn0001'
     },
-    'squiggle': {
-        system: (state, params) => {
-            const x = state[0]
-            const y = state[1]
-            const z = state[2]
-            const u = state[3]
-            const a = params[0]
-            const b = params[1]
-            const c = params[2]
-            return [
-                (y - x)*(1 + Math.random()*.1 - .05),
-                -x*z + u,
-                x*y - a,
-                -b*y + c
-            ]
-        },
-        params: ()=>[
-            Math.random()*5 + 5,//4.6,//1 + Math.random()*4,
-            Math.random()*.05 + .1,//.08//Math.random()*.07 + .07
-            Math.random()*.4,
-            
-        ],
-        dt: 0.003,
-        wScale: 3.5,
-        dim: 4,
-        init: ()=>{const init = [
-            15 * Math.random() + 7,
-            -15 * Math.random() - 7,
-            15 * Math.random() + 7,
-            -15 * Math.random() - 7
-        ]
-        console.log({init})
-        return init},
-        drawOptions: {
-            zoom: 0
-        },
-        source: 'https://www.worldscientific.com/doi/abs/10.1142/S0218127414500345' // but new pronouns ;D
-    },
     //5d attractors
     dong: {
         system: (state, params) => {

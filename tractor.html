@@ -18,9 +18,8 @@
         <div id="buttons">
             <button id="create" onclick="condishMoveToBg(); createTractor()">draw attractor</button>
             <button id="downloadButton">download image</button>
-            <button id="erase" onclick="erase()">start from scratch</button>
-            <button id="about" onclick="alert('This website efficiently models 1 million points of 2-7D* strange dynamical systems, with primarily chaotic, hyperchaotic, or strange non-chaotic states. It uses the DeckGL library for efficient GPU-based visualization and the Runge-Kutta 4 (RK4)** method to integrate the systems.\n\n*The fourth dimension is line-width/point-size, the fifth is color (which otherwise just conveys plotting order), the sixth replaces points with normalized alphanumeric characters, and the seventh is conveyed through rotation of these characters.\n\n**Because the RK4 method isn\'t symplectic, it fails to integrate most stiff and Hamiltonian systems.\n\nTIP: If you can\'t see an attractor, please zoom in or zoom out until you can.')">how this works</button>
-            <button id="explanation" onclick="location.href = 'https://katelovesmath.com/the-complex-sensitivity-of-a-strange-attractor'">what's a strange attractor?</button>
+            <button id="about" onclick="alert('This website models 1 million points of 2-7D* strange dynamical systems, with primarily chaotic, hyperchaotic, or strange non-chaotic states. It uses the DeckGL library for efficient GPU-based visualization and the Runge-Kutta 4 (RK4)** method to integrate the systems.\n\n*The fourth dimension is line-width/point-size, the fifth is color (which otherwise just conveys plotting order), the sixth replaces points with normalized alphanumeric characters, and the seventh is conveyed through rotation of these characters.\n\n**Because the RK4 method isn\'t symplectic, it fails to integrate most stiff and Hamiltonian systems.\n\n(More info on strange attractors here: https://katelovesmath.com/the-complex-sensitivity-of-a-strange-attractor)\n\nTIP: If you can\'t see an attractor, please zoom in or zoom out until you can. You also might need to generate a new attractor.')">how this works</button>
+            <button onclick="location.href='index.html#Coding'"><strong>go home (EJ)</strong></button>
         </div>
         <style>
             body {

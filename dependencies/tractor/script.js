@@ -247,7 +247,7 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     if (degree > 3) {
         wMin = min(wCoords)
         wMax = max(wCoords)
-        normalize(wCoords, wMin, wMax, 5)
+        normalize(wCoords, wMin, wMax, 3)
     }
     if (degree > 4) {
         const vMin = min(vCoords)
@@ -282,6 +282,7 @@ function draw(Tractor, colors, options) {
     center = midpoint(Tractor)
     pointSize = pointSize || 1
     var layer
+    console.log(Tractor)
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Ws') +  Object.hasOwn(Tractor, 'Ss') 
     const length = Tractor.Xs.length
     let i = -1
@@ -549,7 +550,7 @@ async function createTractor() {
         var cmap = rando(cmaps)
         var colors = quantizeRGB(cmap.value, 1000000)
     }
-    nameElem.innerHTML = `${capitalize(name)} attractor (${2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us')}d), "${(cmap?.key || ' !! <3')}" colormap`
+    nameElem.innerHTML = `${capitalize(name)} attractor (${2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss')}d), "${(cmap?.key || ' !! <3')}" colormap`
     draw(Tractor, colors, localTractors[name].drawOptions)
     var time2 = performance.now()
     console.log(`total time to generate ${name} attractor was ${(time2 - time1)/1000}s`)
