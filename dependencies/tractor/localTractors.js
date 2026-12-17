@@ -739,30 +739,65 @@ const localTractors = {
         },
         source: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7321939'
     },
-    sprott_linz_f: {
+    rikitake: {
         system: (state, params) => {
             const x = state[0]
             const y = state[1]
             const z = state[2]
             const a = params[0]
             const b = params[1]
-            const c = params[2]
             return [
-                -y*z + a*x,
-                x*z + b*y,
-                (x*y)/3 + c*z
+                -b*x + z*y,
+                -b*y + (z - a)*x,
+                1 - x*y
             ]
         },
         params: ()=>[
-            5, -10, -3.8
+            rando(2.2, 10, 'float'),
+            rando(.8, 2.02, 'float')
         ],
-        init: [.00000000000, 0, 0],
+        init: [
+            rando(-4, 4, 'float') | 1,
+            rando(-4, 4, 'float') | 1,
+            rando(-4, 4, 'float') | 1],
         dt: .01,
         dim: 3,
         drawOptions: {
-            opacity: .1
+            opacity: .1,
+            zoom: 4
         },
-        source: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7321939'
+        source: 'https://pcabala.github.io/AttractorBuilder/en/systems/rikitake/'
+    },
+    thomas: {
+        system: (state, params) => {
+            const x = state[0]
+            const y = state[1]
+            const z = state[2]
+            const b = params[0]
+            return [
+                -b*x + Math.sin(y),
+                -b*y + Math.sin(z),
+                -b*z + Math.sin(x) 
+            ]
+        },
+        params: ()=>[
+            // 0.001
+            rando(.00001, .008, 'float')
+            // .2
+        ],
+        init: [
+            50,
+            1.1,
+            -.01
+        ],
+        dt: .1,
+        dim: 3,
+        drawOptions: {
+            opacity: .5,
+            zoom: 4,
+            pointSize: .6
+        },
+        source: 'https://sabaka3560.github.io/StrangeATtractorsMathsGroupActivity/thomas/thomas.html'
     },
     //4d attractors
     lai: {
