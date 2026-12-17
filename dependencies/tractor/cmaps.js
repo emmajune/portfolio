@@ -56,5 +56,6 @@ delete fancyCmaps.Bilbao
 delete fancyCmaps.Lisbon
 delete fancyCmaps.NaviaW
 delete fancyCmaps.Acton
+delete fancyCmaps.BamO
 const {Devon, Lajolla, Fes, Imola, Glasgow, Hawaii} = fancyCmaps
 const goodFancyCmaps = {Devon, Lajolla, Fes, Imola, Glasgow, Hawaii/*?!*/}

@@ -4,7 +4,10 @@ import localTractors from "./localTractors.js";
 const {Deck, LineLayer, PointCloudLayer, ScatterplotLayer, TextLayer} = deck;
 const nSteps = 1000000
 // globals
-
+// luma.log.enable()
+// luma.log.level = 3
+// deck.log.enable()
+// deck.log.level = 3
 const xCoords = new Float64Array(nSteps+1)
 const yCoords = new Float64Array(nSteps+1)
 const zCoords = new Float64Array(nSteps+1)
@@ -62,7 +65,7 @@ function quantizeRGB(colors, n) {
     const reds = new Float64Array(colors.length);
     const greens = new Float64Array(colors.length);
     const blues = new Float64Array(colors.length);
-    const flatRGB = new Float64Array(colors.length*3);
+    // const flatRGB = new Float64Array(colors.length*3);
     for (let i = 0; i < colors.length; i++) {
         let color = colors[i]
         reds[i] = (color[0])
@@ -99,7 +102,6 @@ function interpRGB(nVals, colors) {
         else {
             const pos = Math.abs(nVal*mLength - 1)
             const roughPos = Math.floor(pos)
-            const semiPos = pos - roughPos
             if (roughPos===mLength-1) {
                 r[i] = rMap[roughPos]
                 g[i] = gMap[roughPos]
@@ -185,23 +187,6 @@ function solve2d(f, init, params, nSteps) {
     }
 }
 
-function solve4d(f, init, params, nSteps) {
-    if (typeof init === 'function') {
-        init = init()
-    }
-    xCoords[0] = init[0]
-    yCoords[0] = init[1]
-    zCoords[0] = init[2]
-    uCoords[0] = init[3]
-    var state
-    for (i = 0; i < nSteps; i++) {
-        state = f([xCoords[i], yCoords[i], zCoords[i], uCoords[i]], params)
-        xCoords[i+1] = state[0]
-        yCoords[i+1] = state[1]
-        zCoords[i+1] = state[2]
-        uCoords[i+1] = state[3]
-    }
-}
 var first = 0
 function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     const time1 = performance.now()
@@ -311,9 +296,9 @@ function draw(Tractor, colors, options) {
             if (j < nSteps - 1) {j++}
             try {
                 let color = getColor(colors, j)
-                if (!color[0] || !color[1] || !color[2]) {
-                    console.log(j)
-                }
+                // if (!color[0] || !color[1] || !color[2]) {
+                //     console.log(j)
+                // }
                 return color
             }
             catch {
@@ -368,10 +353,6 @@ function draw(Tractor, colors, options) {
         layerConfig.data.attributes = {getPosition: {value: flatXYZ, size: 3}};
         if (dim===3) {
             layerConfig.id = 'PointCloudLayer'
-            // layerConfig.getPosition = d=>{
-            //     if (i < nSteps - 1) {i++}
-            //     return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
-            // }
             layerConfig.pointSize = pointSize
             deckConfig.layers = [new PointCloudLayer(layerConfig)]
             deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
@@ -380,35 +361,29 @@ function draw(Tractor, colors, options) {
             let k = 0
             let l = -1
             layerConfig.id = 'LineLayer'
-            layerConfig.getSourcePosition = d=>{
-                if (i < nSteps) {i++}
-                return [Tractor.Xs[i], Tractor.Ys[i], Tractor.Zs[i]]
-            }
-            layerConfig.getTargetPosition = d=>{
-                if (k < nSteps) {k++}
-                return [Tractor.Xs[k], Tractor.Ys[k], Tractor.Zs[k]]
-            }
-            
-            
-            // layerConfig.data.attributes.getWidth = {value: Tractor.Ws, size: 1};
-            // console.log(layerConfig.data)
+            //why do the following two lines work, specifically?data.attributes.getTargetPosition = flatXYZ.slice(4)//{value: flatXYZ};
+            layerConfig.data.attributes.getSourcePosition = flatXYZ.slice(1, -2)//.slice(3);//{value: flatXYZ, size: 3, stride: 1};
+            layerConfig.data.attributes.getTargetPosition = flatXYZ.slice(4)//{value: flatXYZ};
+               
             for (let i = 0; i < nSteps; i++) {
-            Tractor.Ws[i] = (Tractor.Ws[i]**3 + 2);
+                Tractor.Ws[i] = (Tractor.Ws[i]**3) || 1;
             }
-            layerConfig.getWidth = d=>{
-                if (l < nSteps) {l++}
-                return Tractor.Ws[l]
-            }
-            
+
+            layerConfig.getWidth = _=>{
+                    if (l < nSteps) {l++}
+                    if (l == nSteps)
+                        console.log(l)
+                    return Tractor.Ws[l]
+                }
+
             deckConfig.layers = [new LineLayer(layerConfig)]
             deckConfig.initialViewState = {fov: 0, target: [0,0,0], zoom: zoom}
         }
         else if (dim===6 || dim===7) {
-            let k = -1
+            // let k = -1
             let l = -1
-            let m = -1
+            // let m = -1
             layerConfig.id = 'TextLayer'
-            const chars = '0123456789abcdefghijklmnopqrstuvwxyz'
             for (let i = 0; i < nSteps; i++) {
             Tractor.Ws[i] = (Tractor.Ws[i]**3 / 6) || 1;
             }
@@ -419,10 +394,14 @@ function draw(Tractor, colors, options) {
             layerConfig.sizeUnits = 'meters'
             layerConfig.sizeMaxPixels = 30
             layerConfig.sizeMinPixels = 5
-            layerConfig.getText = d => {
+
+            const chars = '0123456789abcdefghijklmnopqrstuvwxyz'.split('');
+
+            layerConfig.getText = _ => {
                 l++
-                return chars[Math.round(Tractor.Us[l % length])]
+                return chars[Tractor.Us[l % length] | 0]
             },
+
             layerConfig.fontSettings = {sdf: false}
             deckConfig.layers = [new TextLayer(layerConfig)]
             deckConfig.views = [new deck.OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
@@ -465,114 +444,102 @@ async function getTractorLocal(tractorName=undefined) {
         dt = .01
     }
     const dim = tractorInfo.dim
-    if (tractorName != 'moire') {
-        if (dim === 2) {
-            solve2d(tractorInfo.system, init, tractorInfo.params(), nSteps)
-            return {
-                Xs: xCoords,
-                Ys: yCoords,
-                Name: tractorName
-            }
-        }
-        else if (dim === 3) {
-            console.log(tractorInfo.system)
-            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
-            const Tractor = {
-                Xs: xCoords,
-                Ys: yCoords,
-                Zs: zCoords,
-                Name: tractorName
-            }
-            // console.log(Tractor)
-            return Tractor
-        }
-        else if (dim === 4) {
-            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-            return {
-                Xs: xCoords,
-                Ys: yCoords,
-                Zs: zCoords,
-                Ws: wCoords,
-                Name: tractorName
-            }
-        }
-        else if (dim === 5) {
-            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-            return {
-                Xs: xCoords,
-                Ys: yCoords,
-                Zs: zCoords,
-                Ws: wCoords,
-                Vs: vCoords,
-                Name: tractorName
-            }
-        }
-        else if (dim === 6) {
-            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-            return {
-                Xs: xCoords,
-                Ys: yCoords,
-                Zs: zCoords,
-                Ws: wCoords,
-                Vs: vCoords,
-                Us: uCoords,
-                Name: tractorName
-            }
-        }
-        else if (dim === 7) {
-            integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
-            return {
-                Xs: xCoords,
-                Ys: yCoords,
-                Zs: zCoords,
-                Ws: wCoords,
-                Vs: vCoords,
-                Us: uCoords,
-                Ss: sCoords,
-                Name: tractorName
-            }
+    if (dim === 2) {
+        solve2d(tractorInfo.system, init, tractorInfo.params(), nSteps)
+        return {
+            Xs: xCoords,
+            Ys: yCoords,
+            Name: tractorName
         }
     }
-    else {
-        solve4d(tractorInfo.system, init, tractorInfo.params, nSteps)
+    else if (dim === 3) {
+        console.log(tractorInfo.system)
+        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
+        const Tractor = {
+            Xs: xCoords,
+            Ys: yCoords,
+            Zs: zCoords,
+            Name: tractorName
+        }
+        // console.log(Tractor)
+        return Tractor
+    }
+    else if (dim === 4) {
+        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
         return {
             Xs: xCoords,
             Ys: yCoords,
             Zs: zCoords,
+            Ws: wCoords,
+            Name: tractorName
+        }
+    }
+    else if (dim === 5) {
+        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+        return {
+            Xs: xCoords,
+            Ys: yCoords,
+            Zs: zCoords,
+            Ws: wCoords,
+            Vs: vCoords,
+            Name: tractorName
+        }
+    }
+    else if (dim === 6) {
+        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+        return {
+            Xs: xCoords,
+            Ys: yCoords,
+            Zs: zCoords,
+            Ws: wCoords,
+            Vs: vCoords,
             Us: uCoords,
             Name: tractorName
-        };
+        }
+    }
+    else if (dim === 7) {
+        integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps, tractorInfo.wScale)
+        return {
+            Xs: xCoords,
+            Ys: yCoords,
+            Zs: zCoords,
+            Ws: wCoords,
+            Vs: vCoords,
+            Us: uCoords,
+            Ss: sCoords,
+            Name: tractorName
+        }
     }
 }
 var Tractor;
 async function createTractor() {
-    var time1 = performance.now()
-    Tractor = await getTractorLocal()//await getTractorSS()
-    // delete Tractor.Params
-    var name = Tractor.Name
-    const nameElem = document.getElementById('name')
+    var time1 = performance.now();
+    Tractor = await getTractorLocal();
+    console.log({Tractor})
+    var name = Tractor.Name;
+    const nameElem = document.getElementById('name');
     if (Tractor.Xs.includes(Infinity) || Tractor.Xs.includes(-Infinity) || Tractor.Xs.includes(NaN)) {
-        nameElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`
-        return undefined
+        nameElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`;
+        return undefined;
     }
     var cmap;
     if (Object.hasOwn(Tractor, 'Vs')) {
         cmap = rando(fancyCmaps)
         for (var i = 0; i < cmap.value.length; i++) {
-            const color = cmap.value[i]
-            const r = parseInt(color.slice(1,3),16)
-            const g = parseInt(color.slice(3,5),16)
-            const b = parseInt(color.slice(5,7),16)
-            cmap.value[i] = [r,g,b]
+            const color = cmap.value[i];
+            const r = parseInt(color.slice(1,3),16);
+            const g = parseInt(color.slice(3,5),16);
+            const b = parseInt(color.slice(5,7),16);
+            cmap.value[i] = [r,g,b];
         }
-        // console.log({'cmap': cmap.value})
-        var colors = interpRGB(Tractor.Vs, cmap.value)
+        var colors = interpRGB(Tractor.Vs, cmap.value);
     }
     else {
-        var cmap = rando(cmaps)
-        var colors = quantizeRGB(cmap.value, nSteps)
+        var cmap = rando(cmaps);
+        var colors = quantizeRGB(cmap.value, nSteps);
     }
-    nameElem.innerHTML = `${capitalize(name)} attractor (${2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss')}d), "${(cmap?.key || ' !! <3')}" colormap`
+    const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss');
+    nameElem.innerHTML = `${capitalize(name)} attractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
     draw(Tractor, colors, localTractors[name].drawOptions)
     var time2 = performance.now()
     console.log(`total time to generate ${name} attractor was ${(time2 - time1)/1000}s`)

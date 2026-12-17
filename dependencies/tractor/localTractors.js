@@ -1,3 +1,5 @@
+//implement modified lorenz from here! https://en.wikipedia.org/wiki/Multiscroll_attractor
+
 const localTractors = {
     //2d attractors
     juan: {
@@ -264,9 +266,9 @@ const localTractors = {
         ],
         dim: 2,
         drawOptions: {
-            opacity: 1,
+            opacity: .5,
             zoom: 3,
-            width: 1
+            width: .5
         },
         source: 'http://www.3d-meier.de/'
     },
@@ -293,8 +295,8 @@ const localTractors = {
         ],
         dim: 2,
         drawOptions: {
-            opacity: 1,
-            width: 1,
+            opacity: .8,
+            width: .5,
             zoom: -.1
         },
         source: 'http://www.3d-meier.de/'
@@ -362,8 +364,8 @@ const localTractors = {
         },
         dim: 2,
         drawOptions: {
-            opacity: .1,
-            width: 1,
+            opacity: .5,
+            width: .1,
             zoom: 7
         },
         source: 'https://www.mitchr.me/SS/PickoverPopcorn/index.html' //modified a bit
@@ -703,6 +705,64 @@ const localTractors = {
             opacity: .1
         },
         source: 'pcabala.github.io/AttractorBuilder/en/systems/lotka-volterra/'
+    },
+    aizawa: {
+        system: (state, params) => {
+            const x = state[0]
+            const y = state[1]
+            const z = state[2]
+            const a = params[0]
+            const b = params[1]
+            const c = params[2]
+            const d = params[3]
+            const e = params[4]
+            const f = params[5]
+            return [
+                (z-b)*x - d*y,
+                d*x + (z-b)*y,
+                c + a*z - (z**3)/3 - (x**2 + y**2)*(1 + e*z) + f*z*x**3
+            ]
+        },
+        params: ()=>[
+            rando(.94835,.985,'float'),
+            .7 + rando()*.001,//0.70,
+            .598 + rando()*.002,
+            3.5 + rando()*.001,
+            0.25 + rando()*.001,
+            .1
+        ],
+        init: ()=>[.099 + rando()*.002, -.001 + rando()*.002, -.001 + rando()*.002],
+        dt: .01,
+        dim: 3,
+        drawOptions: {
+            opacity: .1
+        },
+        source: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7321939'
+    },
+    sprott_linz_f: {
+        system: (state, params) => {
+            const x = state[0]
+            const y = state[1]
+            const z = state[2]
+            const a = params[0]
+            const b = params[1]
+            const c = params[2]
+            return [
+                -y*z + a*x,
+                x*z + b*y,
+                (x*y)/3 + c*z
+            ]
+        },
+        params: ()=>[
+            5, -10, -3.8
+        ],
+        init: [.00000000000, 0, 0],
+        dt: .01,
+        dim: 3,
+        drawOptions: {
+            opacity: .1
+        },
+        source: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7321939'
     },
     //4d attractors
     lai: {
@@ -1055,13 +1115,13 @@ const localTractors = {
         },
         params: ()=>{
             const params = [
-                9 + rando()*1.5,
-                5 + rando()*1.5,
-                20 + rando()*5.5,
-                -2 - rando()*17,
-                .25 + rando()*4.25,
-                3.5 + 3.5*rando(),
-                1 + rando()*32
+                50 + rando()*50,
+                5,
+                20 + rando()*10,
+                30,
+                2,
+                5 + rando()*4,//rando([5,10]).value,
+                15
             ]
             return params
         },
@@ -1069,13 +1129,8 @@ const localTractors = {
         wScale: 3.5,
         dim: 6,
         init: ()=>[
-            3 - rando()*6,
-            3 - rando()*6,
-            3 - rando()*6,
-            3 - rando()*6,
-            3 - rando()*6,
-            3 - rando()*6,
-            3 - rando()*6
+            -3,-3,-3,-3,-3,-3,           
+           
         ],
         drawOptions: {
             opacity: .4,
@@ -1128,7 +1183,7 @@ const localTractors = {
         wScale: 3.5,
         dim: 7,
         init: ()=>[
-            -40 + rando()*120,
+            -40 + rando()*200,
             -40 + rando()*120,
             -40 + rando()*120,
             -40 + rando()*120,
