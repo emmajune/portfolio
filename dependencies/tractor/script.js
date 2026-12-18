@@ -141,6 +141,23 @@ function midpoint(Tractor) {
 function getColor(colors, i) {
     return [colors.r[i], colors.g[i], colors.b[i]]
 }
+function interleaveTypedArrs(arrOfArrs) {
+    const t1 = performance.now();
+
+    const numArrs = arrOfArrs.length;
+    const subArrLength = arrOfArrs[0].length
+    const length = arrOfArrs.length * subArrLength;
+    const interleaved = new Float64Array(length);
+    for (var i = 0; i < numArrs; i++) {
+        var subArr = arrOfArrs[i];
+        for (var j = 0; j < subArrLength; j++) {
+            interleaved[i + j*3] = subArr[j];
+        }
+    }
+
+    console.log(`"interleaveTypedArrs" took ${performance.now() - t1}ms`)
+    return interleaved;
+}
 function normalize(coords, minval, maxval, ratio = 1) {
     var maxval = max(coords)
     var minval = min(coords)
@@ -290,7 +307,10 @@ function draw(Tractor, colors, options) {
         opacity: opacity,
         width: width,
         data: {
-            'length': length
+            'length': length,
+            attributes: {
+                // getColor: interleaveTypedArrs(Object.values(colors))
+            }
         },
         getColor: d => {
             if (j < nSteps - 1) {j++}
@@ -312,8 +332,8 @@ function draw(Tractor, colors, options) {
         controller: true,
         layers: [layer],
         views: [new deck.OrbitView()],
-        parent: deckgl_container
-        // deviceProps: deviceProps
+        parent: deckgl_container,
+        onResize: ()=>{setTimeout(()=>document.getElementById('deckgl_container').style.display = ''), 1000}
     } 
     if (dim===2) {
         if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {
@@ -350,7 +370,7 @@ function draw(Tractor, colors, options) {
         deckConfig.views = [new deck.MapView()]
     }
     else {
-        layerConfig.data.attributes = {getPosition: {value: flatXYZ, size: 3}};
+        layerConfig.data.attributes.getPosition = {value: flatXYZ, size: 3};
         if (dim===3) {
             layerConfig.id = 'PointCloudLayer'
             layerConfig.pointSize = pointSize

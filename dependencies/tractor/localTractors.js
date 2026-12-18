@@ -789,9 +789,9 @@ const localTractors = {
         dt: .01,
         dim: 3,
         drawOptions: {
-            opacity: .5,
+            opacity: .4,
             zoom: 4,
-            pointSize: .4
+            pointSize: .3
         },
         source: 'https://pcabala.github.io/AttractorBuilder/en/systems/rikitake/'
     },
@@ -1118,7 +1118,6 @@ const localTractors = {
         },
         source: 'https://xuebao.sjtu.edu.cn/sjtu_en/EN/abstract/abstract42996.shtml'
     },
-    //6d attractors
     LDS: {
         system: (state, params) => {
             const x = state[0]
