@@ -1106,11 +1106,11 @@ const localTractors = {
         vScale: 30,
         dim: 5,
         init: ()=>[
-            0.5,
-            0,
-            0.1,
-            0.4,
-            0.5
+            0.5 + rando(),
+            0 - rando(),
+            0.1 + rando(),
+            0.4 + rando(),
+            0.5 + rando()
         ],
         drawOptions: {
             opacity: .01,
