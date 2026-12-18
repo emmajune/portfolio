@@ -781,23 +781,19 @@ const localTractors = {
             ]
         },
         params: ()=>[
-            // 0.001
-            rando(.00001, .008, 'float')
-            // .2
+            rando(.000000000001, .1, 'float')
         ],
         init: [
-            50,
-            1.1,
-            -.01
+            5 + rando()*50,1.1 + rando()*10,-.01 - rando()*40
         ],
-        dt: .1,
+        dt: .01,
         dim: 3,
         drawOptions: {
             opacity: .5,
             zoom: 4,
-            pointSize: .6
+            pointSize: .4
         },
-        source: 'https://sabaka3560.github.io/StrangeATtractorsMathsGroupActivity/thomas/thomas.html'
+        source: 'https://pcabala.github.io/AttractorBuilder/en/systems/rikitake/'
     },
     //4d attractors
     lai: {
