@@ -1118,6 +1118,72 @@ const localTractors = {
         },
         source: 'https://xuebao.sjtu.edu.cn/sjtu_en/EN/abstract/abstract42996.shtml'
     },
+    //6d attractors
+    // mehdi_ali: {
+    //     system: (state, params) => {
+    //         const x = state[0]
+    //         const y = state[1]
+    //         const z = state[2]
+    //         const w = state[3]
+    //         const v = state[4]
+    //         const u = state[5]
+    //         const a = params[0]
+    //         const b = params[1]
+    //         const c = params[2]
+    //         const d = params[3]
+    //         const e = params[4]
+    //         const f = params[5]
+    //         const g = params[6]
+    //         const h = params[7]
+    //         const i = params[8]
+    //         const j = params[9]
+    //         const k = params[10]
+    //         const l = params[11]
+    //         const result = [
+    //             -a*x + b*y + c*w - d*v - Math.cos(v),
+    //             e*x - f*x*z - g*e**v  + Math.cos(x)/*?*/,
+    //             -h*z + x*y + i*v  - Math.cos(w),
+    //             -w - y*z - g*v + Math.cos(y),
+    //             x + j*y - i*z,
+    //             (k*x - l*u - j*z*w)// * (Math.random()*.5 - 1)
+    //         ]
+    //         return result
+    //     },
+    //     params: ()=>{
+    //         const params = [
+    //             9 + rando(),
+    //             .75 + rando()/3,
+    //             .07 + rando()*.05,
+    //             .1 + rando()/3,
+    //             15 + rando()*15,// + rando()*32,//5
+    //             2.5 - rando(),
+    //             1 + rando()*6,
+    //             3 - rando(),
+    //             .5 + rando(),
+    //             2.8 + rando()*2.3,
+    //             15 + rando(),
+    //             25 - rando()*20
+    //         ]
+    //         console.log({params})
+    //         return params
+    //     },
+    //     dt: () => 0.0006,
+    //     vScale: 3,
+    //     dim: 6,
+    //     init: ()=>[
+    //         0.0539309,// + rando(),
+    //         -0.0367507,// + rando(),
+    //         -0.186144,// + rando(), 
+    //         5.55766,// + rando(),
+    //         -1.1129,// + rando(),
+    //         0.365758// + rando()
+    //     ],
+    //     drawOptions: {
+    //         opacity: .2,
+    //         zoom: 0
+    //     },
+    //     source: 'https://ieeexplore.ieee.org/document/8950634'
+    // },
     LDS: {
         system: (state, params) => {
             const x = state[0]

@@ -333,7 +333,7 @@ function draw(Tractor, colors, options) {
         layers: [layer],
         views: [new deck.OrbitView()],
         parent: deckgl_container,
-        onResize: ()=>{setTimeout(()=>document.getElementById('deckgl_container').style.display = ''), 1000}
+        onLoad: ()=>{document.getElementById('deckgl_container').style.visibility = 'visible'}
     } 
     if (dim===2) {
         if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {

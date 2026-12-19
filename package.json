@@ -1,5 +1,0 @@
-{
-  "dependencies": {
-    "@luma.gl/webgpu": "^9.4.2"
-  }
-}
