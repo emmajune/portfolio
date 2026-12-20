@@ -61,7 +61,7 @@ function quantize(range, n) {
         return qVals
 }
 function quantizeRGB(colors, n) {
-    // console.log(colors)
+    console.log(colors)
     const reds = new Float64Array(colors.length);
     const greens = new Float64Array(colors.length);
     const blues = new Float64Array(colors.length);
@@ -175,19 +175,19 @@ function moveToBg() {
 }
 window.isTapestryMode = false;
 function condishMoveToBg() {
-    console.log(window.isTapestryMode)
+    document.getElementById('toggleTapestry').innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`
     if (!isEmpty && window.isTapestryMode) {
         moveToBg()
     }
 }
-function erase() {
-    bgLayers = document.querySelectorAll('#deckgl_container img')
-    for (i = 0; i < bgLayers.length; i++) {
-        bgLayers[i].remove()
-    }
-    plot.setProps({layers: []})
-    isEmpty = true
-}
+// function erase() {
+//     bgLayers = document.querySelectorAll('#deckgl_container img')
+//     for (i = 0; i < bgLayers.length; i++) {
+//         bgLayers[i].remove()
+//     }
+//     plot.setProps({layers: []})
+//     isEmpty = true
+// }
 async function getMergedImg() {
     if (!isEmpty) {
         moveToBg()
@@ -224,7 +224,7 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     for (let i = 0; i < degree; i++) {
         allAxes[i][0] = y0[i];
     }
-    // console.log({f, t, y, params, dt})
+    console.log({f, t, y, params, dt})
     for (let i = 0; i < nSteps; i++) {
         //rk4 step, based on https://www.mysimulator.uk/content/tutorials/rk4-javascript-30-lines-tutorial.html
         const k1 = f(y, params, t);
@@ -307,7 +307,7 @@ function draw(Tractor, colors, options) {
     center = midpoint(Tractor)
     pointSize = pointSize || 1
     var layer
-    // console.log(Tractor)
+    console.log(Tractor)
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Ws') +  Object.hasOwn(Tractor, 'Ss') 
     const length = Tractor.Xs.length
     let i = -1
@@ -402,7 +402,7 @@ function draw(Tractor, colors, options) {
             layerConfig.getWidth = _=>{
                     if (l < nSteps) {l++}
                     if (l == nSteps)
-                        // console.log(l)
+                        console.log(l)
                     return Tractor.Ws[l]
                 }
 
@@ -483,7 +483,7 @@ async function getTractorLocal(tractorName=undefined) {
         }
     }
     else if (dim === 3) {
-        // console.log(tractorInfo.system)
+        console.log(tractorInfo.system)
         integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
         const Tractor = {
             Xs: xCoords,
@@ -545,7 +545,7 @@ var Tractor;
 async function createTractor() {
     var time1 = performance.now();
     Tractor = await getTractorLocal();
-    // console.log({Tractor})
+    console.log({Tractor})
     var name = Tractor.Name;
     const nameElem = document.getElementById('name');
     if (Tractor.Xs.includes(Infinity) || Tractor.Xs.includes(-Infinity) || Tractor.Xs.includes(NaN)) {
