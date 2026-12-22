@@ -1,7 +1,8 @@
 // constants
 import localTractors from "./localTractors.js";
+import {rando} from "../rando.min.js"
 // import deviceProps from "../devProps.mjs"
-const {Deck, LineLayer, PointCloudLayer, ScatterplotLayer, TextLayer} = deck;
+import {Deck, LineLayer, PointCloudLayer, ScatterplotLayer, TextLayer, OrbitView, MapView} from "./deck.min.js";
 const nSteps = 1000000
 // globals
 // luma.log.enable()
@@ -61,7 +62,6 @@ function quantize(range, n) {
         return qVals
 }
 function quantizeRGB(colors, n) {
-    console.log(colors)
     const reds = new Float64Array(colors.length);
     const greens = new Float64Array(colors.length);
     const blues = new Float64Array(colors.length);
@@ -224,7 +224,6 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
     for (let i = 0; i < degree; i++) {
         allAxes[i][0] = y0[i];
     }
-    console.log({f, t, y, params, dt})
     for (let i = 0; i < nSteps; i++) {
         //rk4 step, based on https://www.mysimulator.uk/content/tutorials/rk4-javascript-30-lines-tutorial.html
         const k1 = f(y, params, t);
@@ -295,19 +294,18 @@ function integrate(f, y0, params, dt, nSteps, wScale=2.5) {
         flatXYZ[(i+1)*3] = zCoords[i];
     }
     const time2 = performance.now()
-    console.log(`integration of ${f.name} system took ${(time2 - time1)/1000}s`)
+    console.log(`integration took ${(time2 - time1)/1000}s`)
 }
 var center;
 // drawing attractors
 function draw(Tractor, colors, options) {
     var {zoom, opacity, width, pointSize} = options
     width = width || 1
-    opacity = opacity || .2
+    opacity = (opacity || .2) + .2
     zoom = zoom || 7
     center = midpoint(Tractor)
     pointSize = pointSize || 1
     var layer
-    console.log(Tractor)
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Ws') +  Object.hasOwn(Tractor, 'Ss') 
     const length = Tractor.Xs.length
     let i = -1
@@ -326,9 +324,6 @@ function draw(Tractor, colors, options) {
             if (j < nSteps - 1) {j++}
             try {
                 let color = getColor(colors, j)
-                // if (!color[0] || !color[1] || !color[2]) {
-                //     console.log(j)
-                // }
                 return color
             }
             catch {
@@ -341,9 +336,9 @@ function draw(Tractor, colors, options) {
         container: 'deckgl_container',
         controller: true,
         layers: [layer],
-        views: [new deck.OrbitView()],
+        views: [new OrbitView()],
         parent: deckgl_container,
-        onLoad: ()=>{document.getElementById('deckgl_container').style.visibility = 'visible'}
+        // onLoad: ()=>{document.getElementById('deckgl_container').style.visibility = 'visible'}
     } 
     if (dim===2) {
         if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {
@@ -377,7 +372,7 @@ function draw(Tractor, colors, options) {
             latitude: 0,
             zoom: zoom,
         }
-        deckConfig.views = [new deck.MapView()]
+        deckConfig.views = [new MapView()]
     }
     else {
         layerConfig.data.attributes.getPosition = {value: flatXYZ, size: 3};
@@ -401,8 +396,6 @@ function draw(Tractor, colors, options) {
 
             layerConfig.getWidth = _=>{
                     if (l < nSteps) {l++}
-                    if (l == nSteps)
-                        console.log(l)
                     return Tractor.Ws[l]
                 }
 
@@ -415,7 +408,7 @@ function draw(Tractor, colors, options) {
             // let m = -1
             layerConfig.id = 'TextLayer'
             for (let i = 0; i < nSteps; i++) {
-            Tractor.Ws[i] = (Tractor.Ws[i]**3 / 6) || 1;
+                Tractor.Ws[i] = (Tractor.Ws[i]**3 / 6) + .2;
             }
             layerConfig.data.attributes.getSize = {value: Tractor.Ws, size: 1}
             if (dim===7) {
@@ -434,7 +427,7 @@ function draw(Tractor, colors, options) {
 
             layerConfig.fontSettings = {sdf: false}
             deckConfig.layers = [new TextLayer(layerConfig)]
-            deckConfig.views = [new deck.OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
+            deckConfig.views = [new OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
             deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}
         }
         
@@ -483,7 +476,6 @@ async function getTractorLocal(tractorName=undefined) {
         }
     }
     else if (dim === 3) {
-        console.log(tractorInfo.system)
         integrate(tractorInfo.system, init, tractorInfo.params(), dt, nSteps)
         const Tractor = {
             Xs: xCoords,
@@ -491,7 +483,6 @@ async function getTractorLocal(tractorName=undefined) {
             Zs: zCoords,
             Name: tractorName
         }
-        // console.log(Tractor)
         return Tractor
     }
     else if (dim === 4) {
@@ -547,9 +538,9 @@ async function createTractor() {
     Tractor = await getTractorLocal();
     console.log({Tractor})
     var name = Tractor.Name;
-    const nameElem = document.getElementById('name');
+    const captionElem = document.getElementById('caption');
     if (Tractor.Xs.includes(Infinity) || Tractor.Xs.includes(-Infinity) || Tractor.Xs.includes(NaN)) {
-        nameElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`;
+        captionElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`;
         return undefined;
     }
     var cmap;
@@ -569,7 +560,7 @@ async function createTractor() {
         var colors = quantizeRGB(cmap.value, nSteps);
     }
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss');
-    nameElem.innerHTML = `${capitalize(name)} attractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
+    captionElem.innerHTML = `${capitalize(name)} attractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
     draw(Tractor, colors, localTractors[name].drawOptions)
     var time2 = performance.now()
     console.log(`total time to generate ${name} attractor was ${(time2 - time1)/1000}s`)

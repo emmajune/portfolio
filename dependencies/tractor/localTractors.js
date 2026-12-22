@@ -1,3 +1,5 @@
+import {rando} from '../rando.min.js'
+
 //implement modified lorenz from here! https://en.wikipedia.org/wiki/Multiscroll_attractor
 
 const localTractors = {
@@ -795,6 +797,40 @@ const localTractors = {
         },
         source: 'https://pcabala.github.io/AttractorBuilder/en/systems/rikitake/'
     },
+    // hadley: {
+    //     system: (state, params) => {
+    //         const x = state[0]
+    //         const y = state[1]
+    //         const z = state[2]
+    //         const a = params[0]
+    //         const b = params[1]
+    //         const c = params[2]
+    //         const d = params[3]
+    //         return [
+    //             -(y**2) - z**2 - a*x + a*c,
+    //             x*y - b*x*z - y + d,
+    //             b*x*y + x*z - z 
+    //         ]
+    //     },
+    //     params: ()=>[
+    //         .2,
+    //         4,
+    //         8.1,
+    //         .95
+    //     ],
+    //     init: [
+    //         0,0,0
+    //     ],
+    //     dt: .001,
+    //     dim: 3,
+    //     drawOptions: {
+    //         opacity: 1,
+    //         zoom: 7,
+    //         pointSize: .8
+    //     },
+    //     source: 'https://pcabala.github.io/AttractorBuilder/en/systems/rikitake/'
+    // },
+    
     //4d attractors
     lai: {
         system: (state, params) => {

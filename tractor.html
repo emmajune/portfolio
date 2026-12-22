@@ -5,30 +5,60 @@
 <html>
     <head>
         <title>strange attractor art!!</title>
-        <link rel="icon" href="favicon.ico">
+        <link rel="icon" href="/favicon.svg" id="favicon">
+        <link href="https://cdn.staticdelivr.com/gfonts/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <script src="dependencies/favication.js" type="module"></script>
     </head>
     <body>
-        <div id="deckgl_container" style="visibility: hidden;">
-            <img />
-        </div>
-        <span id="name"></span>
+        <figure id="deckgl_figure">
+            <div id="deckgl_container" style="visibility: visible;"></div>
+            <figcaption id="figcaption">
+                <details>
+                    <summary id="caption"></summary>
+                    (This description is a work in progress!)
+                </details>
+            </figcaption>
+        </figure>
+        
+        <dialog id="reusable_dialog" closedby="any">
+            <p id="dialog_text"></p>
+            <div id="closeDialogContainer">
+                <button id="close_dialog" onclick="reusable_dialog.close()">close dialog</button>
+            </div>
+        </dialog>
+
         <div id="buttons">
             <button id="create">draw attractor</button>
-            <button id="toggleTapestry" onclick="window.isTapestryMode = !isTapestryMode; this.innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`;">toggle tapestry mode (off)</button>
+            <button id="toggleTapestry" title="Tapestry mode moves each generated attractor to the background when a new one is created." onclick="window.isTapestryMode = !isTapestryMode; this.innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`;">toggle tapestry mode (off)</button>
             <button id="downloadButton">download image</button>
-            <button id="about" onclick="alert('This website models 1 million points of 2-7D* strange dynamical systems, with primarily chaotic, hyperchaotic, or strange non-chaotic states. It uses the DeckGL library for efficient GPU-based visualization and the Runge-Kutta 4 (RK4)** method to integrate the systems.\n\n*The fourth dimension is line-width/point-size, the fifth is color (which otherwise just conveys plotting order), the sixth replaces points with normalized alphanumeric characters, and the seventh is conveyed through rotation of these characters.\n\n**Because the RK4 method isn\'t symplectic, it fails to integrate most stiff and Hamiltonian systems.\n\n(More info on strange attractors here: https://katelovesmath.com/the-complex-sensitivity-of-a-strange-attractor)\n\nTIP: If you can\'t see an attractor, please zoom in or zoom out until you can. You also might need to generate a new attractor.')"><strong>how this works</strong></button>
-            <button onclick="location.href='index.html#Coding'"><strong>EmmaJ.Org</strong></button>
+            <button id="aboutButton" onclick="showModal('about')">how this works</button>
+            <button id="licenseButton" onclick="showModal('license')"><strong>licensing and credits</strong></button>
+            <button onclick="location.href='index.html#Coding'"><strong>about the artist: EmmaJ.Org</strong></button>
         </div>
         <style>
+            * {
+                font-family: 'Atkinson Hyperlegible';
+            }
             body {
                 width: 100vw;
                 height: 100vh;
                 margin: 0;
                 background: black;
+                overflow: hidden;
+                
+            }
+            #deckgl_figure {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
             }
             #deckgl_container {
                 width: 100%;
                 height: 100%;
+                margin: 0;
+                padding: 0;
                 overflow: hidden;
             }
             img {
@@ -39,11 +69,64 @@
                 border: none;
                 outline: none
             }
-            #name {
+            #figcaption {
                 position: absolute;
                 top: 0;
-                right: 0;
+                left: 0;
+                padding: .4em;
                 color: white;
+                backdrop-filter: blur(1px) brightness(50%);
+                border-top-right-radius: .4em;
+                border-bottom-right-radius: .6em;
+            }
+            dialog {
+                margin: 1.6em;
+                margin-top: 4em;
+                background-color: transparent;
+                color: white;
+                border-color: white;
+                border-width: .1em;
+                border-radius: 4px;
+                max-height: calc(100vh - 10.4em);
+                width: calc(100vw - 3.4em);
+                max-width: none;
+                overflow: hidden;
+                padding: 0;
+            }
+            dialog::backdrop {
+                backdrop-filter: blur(2px) brightness(40%);
+            }
+            dialog a {
+                color: lightskyblue;
+            }
+            dialog p {
+                max-height: calc(100vh - 13.8em);
+                overflow: scroll;
+                margin: 0;
+                padding: .8em;
+            }
+            #closeDialogContainer {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: .3em;
+                
+            }
+            #close_dialog {
+                width: 100%;
+                border: none;
+                border-radius: 0;
+                border-top: .1em solid white;
+                padding-bottom: .15em;
+            }
+            #close_dialog:hover {
+                border-top-color: darkgray;
+            }
+            #close_dialog:active {
+                border-top-color: gray;
+            }
+            #close_dialog:focus {
+                border-top-color: gray;
             }
             #buttons {
                 position: absolute;
@@ -58,16 +141,49 @@
             }
             #buttons button {
                 margin: 0;
+                flex-grow: 1;
             }
         </style>
         
-        <script src="dependencies/tractor/deck.min.js"></script>
-        <script src="dependencies/rando.min.js"></script>
-        <script src="dependencies/tractor/merge-images.js"></script>
+        <script src="dependencies/tractor/deck.min.js" type="module"></script>
+        <script src="dependencies/rando.min.js" type="module"></script>
         <script src="dependencies/tractor/merge-images.js"></script>
         <script src="dependencies/tractor/localTractors.js" type="module"></script>
         <script src="dependencies/tractor/cmaps.js"></script>
         <script src="dependencies/tractor/script.js" type="module"></script>
         
+        <script>
+            function showModal(modalName) {
+                modalDict = {
+                    "about":
+
+`This website models 1 million points of 2-7D* strange dynamical systems, with primarily chaotic, hyperchaotic, or strange non-chaotic states. It uses the DeckGL library for efficient GPU-based visualization and the Runge-Kutta 4 (RK4)** method to integrate the systems.
+            
+*The fourth dimension is line-width/point-size, the fifth is color (which otherwise just conveys plotting order), the sixth replaces points with normalized alphanumeric characters, and the seventh is conveyed through rotation of these characters.
+                        
+**Because the RK4 method isn't symplectic, it fails to integrate most stiff and Hamiltonian systems.
+            
+(More accessible info on strange attractors here: <a href="https://katelovesmath.com/the-complex-sensitivity-of-a-strange-attractor)">The Complex Sensitivity of a Strange Attractor</a>).
+                        
+TIP: If you can\'t see an attractor, please zoom in or zoom out until you can. You also might need to generate a new attractor.`
+                    
+
+                    , "license": 
+
+`All code is licensed under the <a href="https://firstdonoharm.dev/version/3/0/full.html">Hippocratic License (HL3-FULL)</a>, except where specified otherwise. While this license does an amazing job at regulating unethical usage of my code overall, there are cases in which I believe it's unjustly restrictive. For instance, sections that prohibit relationships with authoritarian regimes like Myanmar's Military Junta and the Taliban may incidentally restrict people harmed by these regimes. Further, while I understand the purpose and utility of clause 7.3, convictions of serious crimes issued by courts that are authoritarian should be taken with many grains of salt.
+
+In that vein, if I'm concerned you're using my code or a derivative thereof unethically, I'll contact you to seek clarity on the ethics of your situation when appropriate and, when necessary, pursue remediation <em>before I consider</em> legal action.
+
+If you believe this license may affect you unjustly, if you want to include a clause like the above in a fork of my code, or if you just have a question, please reach out! My email is emmaknisbacher@gmail.com.
+
+
+This website utilizes <a href="https://deck.gl/">Deck.gl</a>, a performant, open-source visualization library, to render each attractor and chaotic system. It also uses <a href="https://randojs.com/">Rando.js</a> to generate evenly-distributed psuedorandom numbers and merge-images to combine multiple rendered systems into a downloadable image. Each of these packages use the MIT License.
+
+It also uses the font <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a>, which was designed by the Braille Institute to be as visually accessible as possible. It uses the Open Font License.`, 
+                }
+                dialog_text.innerHTML = modalDict[modalName].replaceAll('\n', '<br/>');
+                reusable_dialog.showModal();
+            }
+        </script>
     </body>
 </html>
