@@ -1,14 +1,8 @@
 // constants
 import localTractors from "./localTractors.js";
 import {rando} from "../rando.min.js"
-// import deviceProps from "../devProps.mjs"
 import {Deck, LineLayer, PointCloudLayer, ScatterplotLayer, TextLayer, OrbitView, MapView} from "./deck.min.js";
 const nSteps = 1000000
-// globals
-// luma.log.enable()
-// luma.log.level = 3
-// deck.log.enable()
-// deck.log.level = 3
 const xCoords = new Float64Array(nSteps+1)
 const yCoords = new Float64Array(nSteps+1)
 const zCoords = new Float64Array(nSteps+1)
@@ -342,7 +336,6 @@ function draw(Tractor, colors, options) {
         layers: [layer],
         views: [new OrbitView()],
         parent: deckgl_container,
-        // onLoad: ()=>{document.getElementById('deckgl_container').style.visibility = 'visible'}
     } 
     if (dim===2) {
         if (['stochastic_web', 'hopalong', 'modifizierte', 'wallpaper', 'chirikov'].includes(Tractor.Name)) {
