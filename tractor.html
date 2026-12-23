@@ -27,25 +27,27 @@
             </div>
         </dialog>
 
-        <div id="buttons">
-            <button id="create">draw attractor</button>
-            <button id="toggleTapestry" title="Tapestry mode moves each generated attractor to the background when a new one is created." onclick="window.isTapestryMode = !isTapestryMode; this.innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`;">toggle tapestry mode (off)</button>
-            <button id="downloadButton">download image</button>
-            <button id="aboutButton" onclick="showModal('about')">how this works</button>
-            <button id="licenseButton" onclick="showModal('license')"><strong>licensing and credits</strong></button>
-            <button onclick="location.href='index.html#Coding'"><strong>about the artist: EmmaJ.Org</strong></button>
-        </div>
+        <div id="controls">
+            <button id="create">draw&nbsp;tractor</button>
+            <details id="moreOptions" open>
+                <summary>more options</summary>
+                <button id="toggleTapestry" title="Tapestry mode moves each generated attractor to the background when a new one is created." onclick="window.isTapestryMode = !isTapestryMode; this.innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`;">toggle tapestry mode (off)</button>
+                <button id="downloadButton">download image</button>
+                <button id="aboutButton" onclick="showModal('about')">how this works</button>
+                <button id="licenseButton" onclick="showModal('license')"><strong>licensing and credits</strong></button>
+                <button onclick="location.href='index.html#Coding'"><strong>about the artist: EmmaJ.Org</strong></button>
+            </details>
+                    </div>
         <style>
             * {
                 font-family: 'Atkinson Hyperlegible';
+                font-size: calc(2vh + 10px);
             }
             body {
-                width: 100vw;
-                height: 100vh;
                 margin: 0;
+                padding: 0;
                 background: black;
                 overflow: hidden;
-                
             }
             #deckgl_figure {
                 width: 100%;
@@ -61,6 +63,11 @@
                 padding: 0;
                 overflow: hidden;
             }
+            /* #deckgl-overlay {
+                height: 50px !important;
+                width: 50px !important;
+                background-color: pink;
+            } */
             img {
                 width: 100%;
                 position: absolute;
@@ -78,6 +85,7 @@
                 backdrop-filter: blur(1px) brightness(50%);
                 border-top-right-radius: .4em;
                 border-bottom-right-radius: .6em;
+                font-size: 1em;
             }
             dialog {
                 margin: 1.6em;
@@ -128,20 +136,52 @@
             #close_dialog:focus {
                 border-top-color: gray;
             }
-            #buttons {
+            #controls {
                 position: absolute;
                 bottom: 0;
                 left: 0;
-                color: black;
                 margin: 0;
                 padding: 0;
                 display: flex;
-                flex-wrap: wrap;
-                gap: .2em;     
+                /* flex-wrap: wrap; */
             }
-            #buttons button {
+            #moreOptions {
+                color: black;
+                margin: 0;
+                padding: 0;
+                /* display: flex; */
+                /* flex-wrap: wrap; */
+                /* gap: .2em; */
+                /* width: 100%; */
+            }
+            #moreOptions summary {
+                color: white;
+                /* display: inline; */
+            }
+            #moreOptions::details-content {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            #moreOptions * {
                 margin: 0;
                 flex-grow: 1;
+            }
+            details summary::marker {
+                content: " ▶ "
+            }
+            details[open] summary::marker {
+                content: " ▼ "
+            }
+            #create {
+                padding-left: .4em;
+                padding-right: .4em;
+                align-self: flex-end;
+                position: relative;
+                top: 2px;
+            }
+            #create + details[open] {
+                position: relative;
+                top: 10px;
             }
         </style>
         
