@@ -2,8 +2,8 @@ import jdenticon from './jdenticon.min.js';
 import {rando} from './rando.min.js'
 window.jdenticon_config = {
     lightness: {
-        color: [.7, .9],
-        grayscale: [.7, .9]
+        color: [.7, .8],
+        grayscale: [.7, .8]
     },
     saturation: {
         color: 1.00,

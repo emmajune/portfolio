@@ -7,7 +7,6 @@
         <title>strange attractor art!!</title>
         <link rel="icon" href="/favicon.svg" id="favicon">
         <link href="https://cdn.staticdelivr.com/gfonts/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-        <script src="dependencies/favication.js" type="module"></script>
     </head>
     <body>
         <figure id="deckgl_figure">
@@ -15,7 +14,8 @@
             <figcaption id="figcaption">
                 <details>
                     <summary id="caption"></summary>
-                    (This description is a work in progress!)
+                    <br/>
+                    coming soon!
                 </details>
             </figcaption>
         </figure>
@@ -31,13 +31,14 @@
             <button id="create">draw&nbsp;tractor</button>
             <details id="moreOptions" open>
                 <summary>more options</summary>
-                <button id="toggleTapestry" title="Tapestry mode moves each generated attractor to the background when a new one is created." onclick="window.isTapestryMode = !isTapestryMode; this.innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`;">toggle tapestry mode (off)</button>
+                <button id="tapestryToggle" title="Tapestry mode moves each generated attractor to the background when a new one is created.">toggle tapestry mode</button>
                 <button id="downloadButton">download image</button>
                 <button id="aboutButton" onclick="showModal('about')">how this works</button>
                 <button id="licenseButton" onclick="showModal('license')"><strong>licensing and credits</strong></button>
                 <button onclick="location.href='index.html#Coding'"><strong>about the artist: EmmaJ.Org</strong></button>
             </details>
-                    </div>
+        </div>
+
         <style>
             * {
                 font-family: 'Atkinson Hyperlegible';
@@ -48,6 +49,7 @@
                 padding: 0;
                 background: black;
                 overflow: hidden;
+                filter: blur(1px);
             }
             #deckgl_figure {
                 width: 100%;
@@ -89,13 +91,12 @@
             }
             dialog {
                 margin: 1.6em;
-                margin-top: 4em;
                 background-color: transparent;
                 color: white;
                 border-color: white;
                 border-width: .1em;
                 border-radius: 4px;
-                max-height: calc(100vh - 10.4em);
+                max-height: calc(100vh - 3em);
                 width: calc(100vw - 3.4em);
                 max-width: none;
                 overflow: hidden;
@@ -108,8 +109,8 @@
                 color: lightskyblue;
             }
             dialog p {
-                max-height: calc(100vh - 13.8em);
-                overflow: scroll;
+                max-height: calc(100vh - 6.4em);
+                overflow-y: scroll;
                 margin: 0;
                 padding: .8em;
             }
@@ -117,7 +118,6 @@
                 width: 100%;
                 display: flex;
                 justify-content: center;
-                margin-top: .3em;
                 
             }
             #close_dialog {
@@ -135,6 +135,18 @@
             }
             #close_dialog:focus {
                 border-top-color: gray;
+            }
+            ::-webkit-scrollbar {
+                width: 6px;
+                
+            }
+            ::-webkit-scrollbar-thumb {
+                background: gray;
+                border-radius: 10px;
+                height: 5px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background-color: #999;
             }
             #controls {
                 position: absolute;
@@ -156,7 +168,10 @@
             }
             #moreOptions summary {
                 color: white;
+                font-size: 1.2em;
                 /* display: inline; */
+                padding-left: .4em;
+                filter: drop-shadow(2px 2px 2px black)
             }
             #moreOptions::details-content {
                 display: flex;
@@ -167,24 +182,51 @@
                 flex-grow: 1;
             }
             details summary::marker {
-                content: " ▶ "
+                content: "▶ ";
+                
             }
             details[open] summary::marker {
-                content: " ▼ "
+                content: "▼ ";
             }
+
             #create {
                 padding-left: .4em;
                 padding-right: .4em;
+                font-style: oblique;
+                font-weight: bolder;
                 align-self: flex-end;
-                position: relative;
-                top: 2px;
-            }
-            #create + details[open] {
-                position: relative;
-                top: 10px;
             }
         </style>
-        
+        <script>
+            window.onload = ()=>setTimeout(()=>document.body.style.filter = 'none', 100)
+            const toggleTapestryMode = () => {
+                var tapestryMode = localStorage.getItem("tapestryMode");
+                if (tapestryMode === "on") {
+                    tapestryMode = "off";
+                } else {
+                    tapestryMode = "on";
+                }
+                localStorage.setItem("tapestryMode", tapestryMode)
+                tapestryToggle.innerHTML = `toggle tapestry mode (${tapestryMode})`
+            }
+
+            tapestryToggle.innerHTML = `toggle tapestry mode (${localStorage.getItem("tapestryMode") || "off"})`
+            tapestryToggle.onclick = toggleTapestryMode;
+
+            const toggleMoreOptions = () => {
+                const moreOptionsElem = document.getElementById("moreOptions");
+                localStorage.setItem("moreOptions", !moreOptionsElem.open);
+                moreOptionsElem = !moreOptionsElem.open;
+            }
+
+            if (localStorage.getItem("moreOptions") === "true") {
+                moreOptions.open = true;
+            } else {
+                moreOptions.open = false;
+            }
+            moreOptions.onclick = toggleMoreOptions;
+        </script>
+        <script src="dependencies/favication.js" type="module"></script>
         <script src="dependencies/tractor/deck.min.js" type="module"></script>
         <script src="dependencies/rando.min.js" type="module"></script>
         <script src="dependencies/tractor/merge-images.js"></script>

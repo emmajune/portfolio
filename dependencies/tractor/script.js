@@ -173,11 +173,15 @@ function moveToBg() {
     deckgl_container.insertBefore(bgLayer, plot.canvas)
     plot.setProps({layers: []})
 }
-window.isTapestryMode = false;
+// window.isTapestryMode = false;
+
+
+
+
 function condishMoveToBg() {
-    document.getElementById('toggleTapestry').innerHTML = `toggle tapestry mode (${window.isTapestryMode ? 'on' : 'off'})`
-    if (!isEmpty && window.isTapestryMode) {
-        moveToBg()
+    const tapestryMode = localStorage.getItem('tapestryMode');
+    if (!isEmpty && tapestryMode == "on") {
+        moveToBg();
     }
 }
 // function erase() {
@@ -301,7 +305,7 @@ var center;
 function draw(Tractor, colors, options) {
     var {zoom, opacity, width, pointSize} = options
     width = width || 1
-    opacity = (opacity || .2) + .2
+    opacity = (opacity || .2) + .1
     zoom = zoom || 7
     center = midpoint(Tractor)
     pointSize = pointSize || 1
