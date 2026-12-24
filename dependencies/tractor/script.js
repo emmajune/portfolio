@@ -440,7 +440,8 @@ function draw(Tractor, colors, options) {
 // helper functions
 async function getTractorLocal(tractorName=undefined) {
     const tractorNames = Object.keys(localTractors)
-    const urlOption = location.href.split('#')[1]
+    var urlOption = location.href.split('#')[1];
+    urlOption = decodeURIComponent(urlOption);
     if (!tractorName) {
         if (tractorNames.includes(urlOption)) {
             var tractorName = urlOption
@@ -537,7 +538,7 @@ async function createTractor() {
     var name = Tractor.Name;
     const captionElem = document.getElementById('caption');
     if (Tractor.Xs.includes(Infinity) || Tractor.Xs.includes(-Infinity) || Tractor.Xs.includes(NaN)) {
-        captionElem.innerHTML = `Error generating ${name} attractor! Please click "draw attractor" again.`;
+        captionElem.innerHTML = `Error generating ${name} system! Please click "draw tractor" again.`;
         return undefined;
     }
     var cmap;
@@ -557,10 +558,10 @@ async function createTractor() {
         var colors = quantizeRGB(cmap.value, nSteps);
     }
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss');
-    captionElem.innerHTML = `${capitalize(name)} attractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
+    captionElem.innerHTML = `${capitalize(name)} tractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
     draw(Tractor, colors, localTractors[name].drawOptions)
     var time2 = performance.now()
-    console.log(`total time to generate ${name} attractor was ${(time2 - time1)/1000}s`)
+    console.log(`total time to generate ${name} tractor was ${(time2 - time1)/1000}s`)
 }
 //from Alex Shnyrov's answer here: https://stackoverflow.com/questions/54626186/how-to-download-file-with-javascript
 document.getElementById('downloadButton').addEventListener('click', async () => {

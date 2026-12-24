@@ -1,10 +1,11 @@
 import {rando} from '../rando.min.js'
 
 //implement modified lorenz from here! https://en.wikipedia.org/wiki/Multiscroll_attractor
+//these are AWESOME: https://github.com/taomathart
 
 const localTractors = {
     //2d attractors
-    juan: {
+    catrián: {
         system: (state, params) => {
             const y = state[0]
             const x = state[1]
@@ -20,22 +21,25 @@ const localTractors = {
             ]
         },
         params: ()=>{
-            var exp = rando([2,3,4,5,7]).value
+            //[2,3,4,6,7,8,9,10,11,12,13,14,15,18,19,20]
+            var exp = rando([2,3,4,6,7,8,9,10,11,12,13,14,15,18,19,20]).value;
             return [
-            -0.7623860293700191 + rando()*exp/600,
-            -0.6638578730949067 + rando()*exp/600,
-            1.8167801002094635 + rando()*exp/4000,
-            -2.7677186549504844 + rando()*exp/600,
-            2 + rando()/10,
+            -0.7623860293700191 + rando()/(10 * exp**2)/2,
+            -0.6638578730949067 + rando()/(10 * exp**2)/2,
+            1.8167801002094635 + rando()/(66.66 * exp**2)/2,
+            -2.7677186549504844 + rando()/(10 * exp**2)/2,
+            2 + rando()*1.5,
             exp
         ]},
-        init: [rando()/50, rando()/50],
+        init: [rando([-1,1]).value * rando()*1000, rando([-1,1]).value * rando()*1000],
         dim: 2,
         drawOptions: {
-            opacity: 1,
-            width: 0.1
+            opacity: .8,
+            width: .2
         },
-        source: 'https://paulbourke.net/fractals/juan2/' //modified
+        source: 'https://paulbourke.net/fractals/juan2/', //modified
+        primarySource: 'https://github.com/taomathart/2d_attractors_scripts',
+        description: `I started with the Catrián attractor, which looks like the upper half of an hourglass, inhabitated by horizontally symmetrical, flowery tendrils. (Somewhere between that and an elongated, upside-down Space Invaders boss.) Then, I realized that exciting things happen when I varied the exponents in the equations second derivative. After randomizing these exponents, the attractor now oscillates between its typical form and many others, with varying quantities of tendrils, sometimes sharp instead of flowery, varied concentrations of points, and occasional warped assymetry (which, at times, escapes the hourglass). And sometimes they have pincers.`
     },
     de_jong: {
         system: (state, params) => {
@@ -62,9 +66,10 @@ const localTractors = {
             opacity: 1,
             width: .1
         },
-        source: 'https://paulbourke.net/fractals/de_jong/' //modified
+        source: 'https://paulbourke.net/fractals/peterdejong/', //modified
+        primarySource: 'https://paulbourke.net/fractals/peterdejong/peterdejong.pdf'
     },
-    pickover_2d: {
+    pickover: {
         system: (state, params) => {
             const x = state[0]
             const y = state[1]
@@ -87,7 +92,8 @@ const localTractors = {
                 [1.5, -1.8, 1.6, .9],
                 [-1.7, 1.3, -.1, -1.2],
                 [-1.7, 1.8, -1.9, -.4], 
-                [-1.8, -2, -.5, -.9]]
+                [-1.8, -2, -.5, -.9]
+            ]
             const preset = rando(presets).value
             return [
                 preset[0] + rando()*.07,
@@ -98,13 +104,16 @@ const localTractors = {
                 1 + rando()*.02 - .01
             ]
         },
-        init: d=>[(rando()*2-1)*660, (rando()*2-1)*600],
+        init: ()=>[(rando()*2-1)*660, (rando()*2-1)*600],
         dim: 2,
         drawOptions: {
             opacity: 1,
             width: .1
         },
-        source: 'https://paulbourke.net/fractals/clifford/' //modified
+        source: 'https://paulbourke.net/fractals/clifford/', //modified
+        description: `This attractor is highly sensitive to changes to it's parameters, so I started with the seven presets provided on Paul Bourke's website and imbued a little bit of randomness into each one.
+
+The first preset looks like an abstract sloth. The second looks like distorted, sideways butterfly wings. The third looks like an ear with a giant lobe. The fourth looks like a bird's eye view of a crossed (i.e., stoned and drunk) flag twirler performing for the stars late at night. The fifth looks like designer lingerie for a many appendaged-alien. The sixth is an infinite highway interchange into which one is born but never leaves (see dr. who "gridlock") -- if one were somehow to look at it from above, it would look like two interlocked wedding rings, each with countless flowering veins. The seventh at times resembles a shopping bag falling face-down from the sky -- but most of the time, the bag appears to contain a portal out of which interdimensional tentances spiral and swell, forming something like a sphere around the bag. Note: each iteration of this attractor feels three dimensional even though it's not. That would be impossible.`
     },
     ikeda: {
         system: (state, params) => {
@@ -575,7 +584,11 @@ const localTractors = {
         dt: .1,
         dim: 3,
         drawOptions: {},
-        source: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/aurelia/dynamics.py'
+        source: 'https://sakeeb91.github.io/attractors/#:~:text=Aurelia%20was%20the%20first',
+        primarySource: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/aurelia/dynamics.py',
+        description: `Author: Shafkat Rahman
+
+"The moon jellyfish...A three-dimensional flow with a quadratic twist in the plane and a cubic clamp on the axis, it spins everything around a single motionless point at its centre, an unstable spiral that pushes orbits outward only to have the nonlinear terms fold them back. That one point holds the whole bell together by pushing everything away."`
     },
     cassiopea: {
         system: (state, params) => {
@@ -608,7 +621,11 @@ const localTractors = {
         dt: .18,
         dim: 3,
         drawOptions: {},
-        source: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/cassiopea/dynamics.py'
+        source: 'https://sakeeb91.github.io/attractors/#:~:text=Cassiopea%20has%20four%20arms',
+        primarySource: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/cassiopea/dynamics.py',
+        description: `Author: Shafkat Rahman
+        
+"The upside-down jellyfish...Cassiopea has four arms...and violent chaos...Off its central axis stand four distant saddle points, arranged in a perfect square that the attractor itself never touches. They may organize the boundary of its basin. Nobody has looked yet."`
     },
     mobula: {
         system: (state, params) => {
@@ -646,7 +663,11 @@ const localTractors = {
             opacity: .1,
 
         },
-        source: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/mobula/dynamics.py'
+        source: 'https://sakeeb91.github.io/attractors/#:~:text=the%20devil%20ray',
+        primarySource: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/mobula/dynamics.py',
+        description: `Author: Shafkat Rahman
+
+"The devil ray, which breaches and somersaults clear of the water...Its symmetry is a quarter-turn married to a flip. Rotate it ninety degrees about the vertical axis and turn it upside down, and it lands back on itself, but neither the quarter-turn alone nor the flip alone is a symmetry. That improper operation, called S₄, is the motion of a devil ray breaching and somersaulting clear of the surface, a spin and a flip at once."`
     },
     naiad: {
         system: (state, params) => {
@@ -679,7 +700,11 @@ const localTractors = {
         dt: .18,
         dim: 3,
         drawOptions: {},
-        source: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/naiad/dynamics.py'
+        source: 'https://sakeeb91.github.io/attractors/#:~:text=The%20quality-diversity%20engine%20found%20Naiad',
+        primarySource: 'https://github.com/Sakeeb91/attractor-atlas/blob/main/naiad/dynamics.py',
+        description: `Author: Shafkat Rahman
+
+"The water nymph of springs and fountains...It arcs like water leaving a fountain and falling back, the two halves not mirror images but half-turns of each other."`
     },
     lotka: {
         system: (state, params) => {
@@ -1155,71 +1180,6 @@ const localTractors = {
         source: 'https://xuebao.sjtu.edu.cn/sjtu_en/EN/abstract/abstract42996.shtml'
     },
     //6d attractors
-    // mehdi_ali: {
-    //     system: (state, params) => {
-    //         const x = state[0]
-    //         const y = state[1]
-    //         const z = state[2]
-    //         const w = state[3]
-    //         const v = state[4]
-    //         const u = state[5]
-    //         const a = params[0]
-    //         const b = params[1]
-    //         const c = params[2]
-    //         const d = params[3]
-    //         const e = params[4]
-    //         const f = params[5]
-    //         const g = params[6]
-    //         const h = params[7]
-    //         const i = params[8]
-    //         const j = params[9]
-    //         const k = params[10]
-    //         const l = params[11]
-    //         const result = [
-    //             -a*x + b*y + c*w - d*v - Math.cos(v),
-    //             e*x - f*x*z - g*e**v  + Math.cos(x)/*?*/,
-    //             -h*z + x*y + i*v  - Math.cos(w),
-    //             -w - y*z - g*v + Math.cos(y),
-    //             x + j*y - i*z,
-    //             (k*x - l*u - j*z*w)// * (Math.random()*.5 - 1)
-    //         ]
-    //         return result
-    //     },
-    //     params: ()=>{
-    //         const params = [
-    //             9 + rando(),
-    //             .75 + rando()/3,
-    //             .07 + rando()*.05,
-    //             .1 + rando()/3,
-    //             15 + rando()*15,// + rando()*32,//5
-    //             2.5 - rando(),
-    //             1 + rando()*6,
-    //             3 - rando(),
-    //             .5 + rando(),
-    //             2.8 + rando()*2.3,
-    //             15 + rando(),
-    //             25 - rando()*20
-    //         ]
-    //         console.log({params})
-    //         return params
-    //     },
-    //     dt: () => 0.0006,
-    //     vScale: 3,
-    //     dim: 6,
-    //     init: ()=>[
-    //         0.0539309,// + rando(),
-    //         -0.0367507,// + rando(),
-    //         -0.186144,// + rando(), 
-    //         5.55766,// + rando(),
-    //         -1.1129,// + rando(),
-    //         0.365758// + rando()
-    //     ],
-    //     drawOptions: {
-    //         opacity: .2,
-    //         zoom: 0
-    //     },
-    //     source: 'https://ieeexplore.ieee.org/document/8950634'
-    // },
     LDS: {
         system: (state, params) => {
             const x = state[0]

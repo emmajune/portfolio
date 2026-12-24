@@ -28,7 +28,7 @@
         </dialog>
 
         <div id="controls">
-            <button id="create">draw&nbsp;tractor</button>
+            <button id="create">draw&nbsp;<abbr title="short for strange attractor. learn more by clicking &quot;how this works&quot;">tractor</abbr></button>
             <details id="moreOptions" open>
                 <summary>more options</summary>
                 <button id="tapestryToggle" title="Tapestry mode moves each generated attractor to the background when a new one is created.">toggle tapestry mode</button>
@@ -86,6 +86,7 @@
                 top: 0;
                 left: 0;
                 padding: .4em;
+                padding-right: .45em;
                 color: white;
                 backdrop-filter: blur(1px) brightness(50%);
                 border-top-right-radius: .4em;
@@ -174,7 +175,8 @@
                 font-size: 1.2em;
                 /* display: inline; */
                 padding-left: .4em;
-                filter: drop-shadow(2px 2px 2px black)
+                filter: drop-shadow(2px 2px 2px black);
+                cursor: default;
             }
             #moreOptions::details-content {
                 display: flex;
