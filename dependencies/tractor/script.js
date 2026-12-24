@@ -300,7 +300,7 @@ function draw(Tractor, colors, options) {
     var {zoom, opacity, width, pointSize} = options
     width = width || 1
     opacity = (opacity || .2) + .1
-    zoom = zoom || 7
+    zoom = (zoom || 7)
     center = midpoint(Tractor)
     pointSize = pointSize || 1
     var layer
@@ -558,7 +558,7 @@ async function createTractor() {
         var colors = quantizeRGB(cmap.value, nSteps);
     }
     const dim = 2 + Object.hasOwn(Tractor, 'Zs') + Object.hasOwn(Tractor, 'Ws') + Object.hasOwn(Tractor, 'Vs') + Object.hasOwn(Tractor, 'Us') + Object.hasOwn(Tractor, 'Ss');
-    captionElem.innerHTML = `${capitalize(name)} tractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap`
+    captionElem.innerHTML = `${capitalize(name)} tractor (${dim}d), "${(cmap?.key || ' !! <3')}" colormap. Zoom in and out!`
     draw(Tractor, colors, localTractors[name].drawOptions)
     var time2 = performance.now()
     console.log(`total time to generate ${name} tractor was ${(time2 - time1)/1000}s`)
