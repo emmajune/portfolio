@@ -3,6 +3,7 @@
     "@deck.gl/core": "^9.4.2",
     "@deck.gl/layers": "^9.4.2",
     "@luma.gl/webgpu": "^9.4.2",
-    "image-to-audio": "^1.6.0"
+    "image-to-audio": "^1.6.0",
+    "spider-crawl-cursor": "^1.2.0"
   }
 }

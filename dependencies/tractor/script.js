@@ -143,12 +143,17 @@ function normalize(coords, minval, maxval, ratio = 1) {
 }
 
 
+
+
 function moveToBg() {
     var bgLayer = new Image();
     bgLayer.src = plot.canvas.toDataURL('image/png', 1);
     deckgl_container.insertBefore(bgLayer, plot.canvas)
     plot.setProps({layers: []})
 }
+// window.isTapestryMode = false;
+
+
 
 
 function condishMoveToBg() {
@@ -157,13 +162,21 @@ function condishMoveToBg() {
         moveToBg();
     }
 }
-
+// function erase() {
+//     bgLayers = document.querySelectorAll('#deckgl_container img')
+//     for (i = 0; i < bgLayers.length; i++) {
+//         bgLayers[i].remove()
+//     }
+//     plot.setProps({layers: []})
+//     isEmpty = true
+// }
 async function getMergedImg() {
     if (!isEmpty) {
         moveToBg()
     }
     const srcs = []
     const imgs = document.querySelectorAll('#deckgl_container img')
+    
     for (let i = 0; i < imgs.length; i++) {
         srcs.push(imgs[i].src)
     }
@@ -297,14 +310,26 @@ function draw(Tractor, colors, options) {
             layerConfig.sizeMaxPixels = 30
             layerConfig.sizeMinPixels = 5
 
-            const chars = '0123456789abcdefghijklmnopqrstuvwxyz'.split('');
+            // const chars = '0123456789abcdefghijklmnopqrstuvwxyz'.split('');
+
+            const charCodes = new Uint8Array(Tractor.Us.length);
+            for (let i = 0; i < length; i++) {
+                charCodes[i] = 32 + Math.round(Tractor.Us[i]) % 95
+            }
+
+            // prompt(new TextDecoder().decode(charCodes))
 
             layerConfig.getText = _ => {
                 l++
-                return chars[Tractor.Us[l % length] | 0]
+                if (l === length) {
+                    l = 0;
+                }
+                return String.fromCharCode(charCodes[l])
             },
-
-            layerConfig.fontSettings = {sdf: false}
+            // const sInds = new Float64Array([0,1,2,3]);
+            // layerConfig.data.startIndices = sInds;
+            // layerConfig.data.attributes.getText = {value: sInds};
+            layerConfig.fontSettings = {fontSize: 32, buffer: 2}
             deckConfig.layers = [new TextLayer(layerConfig)]
             deckConfig.views = [new OrbitView({far: 1000, clearDepth: false, clearColor: false, clearStencil: false})]
             deckConfig.initialViewState = {fov: 0, target: center, zoom: zoom}

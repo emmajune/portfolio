@@ -8,6 +8,7 @@
         "@deck.gl/layers": "^9.4.2",
         "@luma.gl/webgpu": "^9.4.2",
         "image-to-audio": "^1.6.0",
+        "spider-crawl-cursor": "^1.2.0",
       },
     },
   },
@@ -107,6 +108,8 @@
     "pako": ["pako@1.0.11", "", {}, "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw=="],
 
     "pngjs": ["pngjs@3.4.0", "", {}, "sha512-NCrCHhWmnQklfH4MtJMRjZ2a8c80qXeMlQMv2uVp9ISJMTt562SbGd6n2oq0PaPgKm7Z6pL9E2UlLIhC+SHL3w=="],
+
+    "spider-crawl-cursor": ["spider-crawl-cursor@1.2.0", "", {}, "sha512-TWe98PeCi+2sLInMJ447taHm1AGgcV0WGn5gMgDMhIqDjWyG2DLh88eaRnx5rO3ZNU4rLmO4wnvCvMQZ0v1YYw=="],
 
     "string-to-arraybuffer": ["string-to-arraybuffer@1.0.2", "", { "dependencies": { "atob-lite": "^2.0.0", "is-base64": "^0.1.0" } }, "sha512-DaGZidzi93dwjQen5I2osxR9ERS/R7B1PFyufNMnzhj+fmlDQAc1DSDIJVJhgI8Oq221efIMbABUBdPHDRt43Q=="],
 

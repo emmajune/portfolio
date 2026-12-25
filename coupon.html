@@ -3,17 +3,88 @@
     <head>
         <title>LDR B-DAY COUPON :3</title>
         <link rel="icon" href="https://zany.sh/favicon.svg?emoji=🎉">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Happy+Monkey&display=swap" rel="stylesheet">
         <style>
-            h1 {
-                position: absolute;
+            * {
+                user-select: none;
+                font-size: 20px;
+                font-family: "Happy Monkey", system-ui;
+                /* font-weight: 400; */
+                font-style: normal;
             }
-            h1:hover {
-                display: none;
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                margin: 0;
+                padding: 0;
+                width: 100vw;
+                height: 100vh;
+                gap: 2vw;
+            }
+            img {
+                width: 15vw;
             }
         </style>
     </head>
     <body>
-        <strong>one coupon</strong>
-        <strong>(nonrefundable)</strong>
+        <audio id="audio1"><source src="./bday.mp3"></audio>
+        <audio id="audio2"><source src="./horn.mp3"></audio>
+        <strong id="header"></strong>
+        <img id="arrow" src="drawing.svg" />
+        <span id="clickme">click! click! click!</span>
+        <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.2.0/dist/confetti.min.js"></script>
+        <script>
+            const headerArr = [
+                'one <em>exclusive</em> coupon',
+                'for the following, mutually exclusive services -- at no charge(*)!:',
+                '([*] restrictions may apply. beware of financial unfairness,<br/>deception, abuse, and acts of G!d.)',
+                `5 hours of Bramble and Rose website support, e.g.:
+                <ul>
+                    <li>making a privacy policy and footer</li>
+                    <li>increasing search-engine findability (SEO)</li>
+                    <li>ADA compliance</li>
+                    <li>protection from hackers and faster load times</li>
+                </ul>
+                `,
+                `8 hours co-creating a personal website for Lisa Diane Rosenthal, which:
+                <ul>
+                    <li>will costs hundreds of dollars less per year than Bramble and Rose</li>
+                    <li>may include a personal calendar, artwork, resumé, and/or anything else</li>
+                    <li>will look and feel profesh</li>
+                    <li>and remind the world how awesome my mom is <3</li>
+                </ul>
+                `,
+                'or. last but not least!:',
+                '4 free hours of publisher hunting (with poisoned blowdarts)',
+                "that's all, ma'ams, sir, and dog.",
+                "HAPPY BIRTHDAY!!!"
+            ];
+            var i = -1;
+            document.body.onclick = ()=>{
+                if (i == -1) {
+                    // document.body.innerHTML += ``
+                    audio1.play()
+                    audio1.onended = ()=>audio1.play()
+                }
+                if (i < headerArr.length - 2) {
+                    i++
+                    header.innerHTML = headerArr[i]
+                } else {
+                    header.innerHTML = headerArr[++i]
+                    clickme.style.display = 'none';
+                    arrow.style.display = 'none';
+                    confetti();
+                    setTimeout(_=>(audio2.play(),confetti()), 800)
+                    setTimeout(_=>(audio1.remove(),confetti()), 4000)
+                    
+                }
+            }
+            // document.body.click()
+            
+        </script>
     </body>
 </html>
