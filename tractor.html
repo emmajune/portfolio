@@ -7,6 +7,7 @@
         <title>strange attractor art!!</title>
         <link rel="icon" href="/favicon.svg" id="favicon">
         <link href="https://cdn.staticdelivr.com/gfonts/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="dependencies/tractor/style.css">
     </head>
     <body>
         <figure id="deckgl_figure">
@@ -14,8 +15,7 @@
             <figcaption id="figcaption">
                 <details>
                     <summary id="caption"></summary>
-                    <br/>
-                    coming soon!
+                    <p id="captionDetails">coming soon!</p>
                 </details>
             </figcaption>
         </figure>
@@ -28,260 +28,22 @@
         </dialog>
 
         <div id="controls">
-            <button id="create">draw&nbsp;<abbr title="short for strange attractor. learn more by clicking &quot;how this works&quot;">tractor</abbr></button>
+            <button id="create"><strong>draw&nbsp;tractor!</strong></button>
             <details id="moreOptions" open>
-                <summary>more options</summary>
+                <summary id="mOSum">show less</summary>
                 <button id="tapestryToggle" title="Tapestry mode moves each generated attractor to the background when a new one is created.">toggle tapestry mode</button>
                 <button id="downloadButton">download image</button>
-                <button id="aboutButton" onclick="showModal('about')">how this works</button>
-                <button id="licenseButton" onclick="showModal('license')"><strong>licensing and credits</strong></button>
-                <button onclick="location.href='index.html#Coding'"><strong>about the artist: EmmaJ.Org</strong></button>
+                <button id="aboutButton" onclick="showModal('about')"><strong>what the fuck</strong></button>
+                <button id="licenseButton" onclick="showModal('license')">license + credits</button>
+                <!-- <button onclick="location.href='index.html#Coding'">about the artist: EmmaJ.Org</button> -->
             </details>
         </div>
 
-        <style>
-            * {
-                font-family: 'Atkinson Hyperlegible';
-                font-size: calc(2vh + 10px);
-            }
-            *:focus {
-                text-decoration: underline;
-            }
-            body {
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                padding: 0;
-                background: black;
-                overflow: hidden;
-                /* filter: blur(1px); */
-            }
-            #deckgl_figure {
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                padding: 0;
-                overflow: hidden;
-            }
-            #deckgl_container {
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                padding: 0;
-                overflow: hidden;
-            }
-            #deckgl-overlay {
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                padding: 0;
-            }
-            img {
-                width: 100%;
-                position: absolute;
-                top: 0;
-                left: 0;
-                border: none;
-                outline: none
-            }
-            #figcaption {
-                position: absolute;
-                top: 0;
-                left: 0;
-                padding: .4em;
-                padding-right: .45em;
-                color: white;
-                backdrop-filter: blur(1px) brightness(50%);
-                border-top-right-radius: .4em;
-                border-bottom-right-radius: .6em;
-                font-size: 1em;
-            }
-            dialog {
-                margin: 1.6em;
-                background-color: transparent;
-                color: white;
-                border-color: white;
-                border-width: .1em;
-                border-radius: 4px;
-                max-height: calc(100vh - 3em);
-                width: calc(100vw - 3.4em);
-                max-width: none;
-                overflow: hidden;
-                padding: 0;
-            }
-            dialog::backdrop {
-                backdrop-filter: blur(2px) brightness(40%);
-            }
-            dialog a {
-                color: lightskyblue;
-            }
-            dialog p {
-                max-height: calc(100vh - 6.4em);
-                overflow-y: scroll;
-                margin: 0;
-                padding: .8em;
-            }
-            #closeDialogContainer {
-                width: 100%;
-                display: flex;
-                justify-content: center;
-                
-            }
-            #close_dialog {
-                width: 100%;
-                border: none;
-                border-radius: 0;
-                border-top: .1em solid white;
-                padding-bottom: .15em;
-            }
-            #close_dialog:hover {
-                border-top-color: darkgray;
-            }
-            #close_dialog:active {
-                border-top-color: gray;
-            }
-            #close_dialog:focus {
-                border-top-color: gray;
-            }
-            ::-webkit-scrollbar {
-                width: 6px;
-                
-            }
-            ::-webkit-scrollbar-thumb {
-                background: gray;
-                border-radius: 10px;
-                height: 5px;
-            }
-            ::-webkit-scrollbar-thumb:hover {
-                background-color: #999;
-            }
-            #controls {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                /* flex-wrap: wrap; */
-            }
-            #moreOptions {
-                color: black;
-                margin: 0;
-                padding: 0;
-                /* display: flex; */
-                /* flex-wrap: wrap; */
-                /* gap: .2em; */
-                /* width: 100%; */
-            }
-            #moreOptions summary {
-                color: white;
-                font-size: 1.2em;
-                /* display: inline; */
-                padding-left: .4em;
-                filter: drop-shadow(2px 2px 2px black);
-                cursor: default;
-            }
-            #moreOptions::details-content {
-                display: flex;
-                flex-wrap: wrap;
-            }
-            #moreOptions * {
-                margin: 0;
-                flex-grow: 1;
-            }
-            details summary::marker {
-                content: "▶ ";
-                
-            }
-            details[open] summary::marker {
-                content: "▼ ";
-            }
+        <script src="dependencies/tractor/dom.js"></script>
 
-            #create {
-                padding-left: .4em;
-                padding-right: .4em;
-                font-style: oblique;
-                font-weight: bolder;
-                align-self: flex-end;
-            }
-            button {
-                border-width: 3px;
-                border-radius: 5px;
-                padding-left: .2em;
-                padding-right: .2em;
-            }
-        </style>
-        <script>
-            // window.onload = ()=>setTimeout(()=>document.body.style.filter = 'none', 100)
-            const toggleTapestryMode = () => {
-                var tapestryMode = localStorage.getItem("tapestryMode");
-                if (tapestryMode === "on") {
-                    tapestryMode = "off";
-                } else {
-                    tapestryMode = "on";
-                }
-                localStorage.setItem("tapestryMode", tapestryMode)
-                tapestryToggle.innerHTML = `toggle tapestry mode (${tapestryMode})`
-            }
-
-            tapestryToggle.innerHTML = `toggle tapestry mode (${localStorage.getItem("tapestryMode") || "off"})`
-            tapestryToggle.onclick = toggleTapestryMode;
-
-            const toggleMoreOptions = () => {
-                const moreOptionsElem = document.getElementById("moreOptions");
-                localStorage.setItem("moreOptions", !moreOptionsElem.open);
-                moreOptionsElem = !moreOptionsElem.open;
-            }
-
-            if (localStorage.getItem("moreOptions") === "true") {
-                moreOptions.open = true;
-            } else if (localStorage.getItem("moreOptions") === null) {
-                moreOptions.open = true;
-            } else {
-                moreOptions.open = false;
-            }
-            moreOptions.onclick = toggleMoreOptions;
-        </script>
         <script src="dependencies/favication.js" type="module"></script>
-        <script src="dependencies/tractor/deck.min.js" type="module"></script>
-        <script src="dependencies/rando.min.js" type="module"></script>
-        <script src="dependencies/tractor/merge-images.js"></script>
-        <script src="dependencies/tractor/localTractors.js" type="module"></script>
-        <script src="dependencies/tractor/cmaps.js"></script>
-        <script src="dependencies/tractor/script.js" type="module"></script>
+
+        <script src="dependencies/tractor/bundle.min.js" type="module"></script>
         
-        <script>
-            function showModal(modalName) {
-                modalDict = {
-                    "about":
-
-`This website models 1 million points of 2-7D* strange dynamical systems, with primarily chaotic, hyperchaotic, or strange non-chaotic states. It uses the DeckGL library for efficient GPU-based visualization and the Runge-Kutta 4 (RK4)** method to integrate the systems.
-            
-*The fourth dimension is line-width/point-size, the fifth is color (which otherwise just conveys plotting order), the sixth replaces points with normalized alphanumeric characters, and the seventh is conveyed through rotation of these characters.
-                        
-**Because the RK4 method isn't symplectic, it fails to integrate most stiff and Hamiltonian systems.
-            
-(More accessible info on strange attractors here: <a href="https://katelovesmath.com/the-complex-sensitivity-of-a-strange-attractor)">The Complex Sensitivity of a Strange Attractor</a>).
-                        
-TIP: If you can\'t see an attractor, please zoom in or zoom out until you can. You also might need to generate a new attractor.`
-                    
-
-                    , "license": 
-
-`All code is licensed under the <a href="https://firstdonoharm.dev/version/3/0/full.html">Hippocratic License (HL3-FULL)</a>, except where specified otherwise. While this license does an amazing job at regulating unethical usage of my code overall, there are cases in which I believe it's unjustly restrictive. For instance, sections that prohibit relationships with authoritarian regimes like Myanmar's Military Junta and the Taliban may incidentally restrict people harmed by these regimes. Further, while I understand the purpose and utility of clause 7.3, convictions of serious crimes issued by courts that are authoritarian should be taken with many grains of salt.
-
-In that vein, if I'm concerned you're using my code or a derivative thereof unethically, I'll contact you to seek clarity on the ethics of your situation when appropriate and, when necessary, pursue remediation <em>before I consider</em> legal action.
-
-If you believe this license may affect you unjustly, if you want to include a clause like the above in a fork of my code, or if you just have a question, please reach out! My email is emmaknisbacher@gmail.com.
-
-
-This website utilizes <a href="https://deck.gl/">Deck.gl</a>, a performant, open-source visualization library, to render each attractor and chaotic system. It also uses <a href="https://randojs.com/">Rando.js</a> to generate evenly-distributed psuedorandom numbers and merge-images to combine multiple rendered systems into a downloadable image. Each of these packages use the MIT License.
-
-It also uses the font <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a>, which was designed by the Braille Institute to be as visually accessible as possible. It uses the Open Font License.`, 
-                }
-                dialog_text.innerHTML = modalDict[modalName].replaceAll('\n', '<br/>');
-                reusable_dialog.showModal();
-            }
-        </script>
     </body>
 </html>

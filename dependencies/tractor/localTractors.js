@@ -1035,7 +1035,8 @@ The first preset looks like an abstract sloth. The second looks like distorted, 
             opacity: .2,
             zoom: 0
         },
-        source: 'www.sciencedirect.com/science/article/pii/S0960077918305289#eqn0001'
+        source: 'www.sciencedirect.com/science/article/pii/S0960077918305289#eqn0001',
+        description: `"bootycheeks of wonder and delight" -- a gay bestie`
     },
     //5d attractors
     dong: {
