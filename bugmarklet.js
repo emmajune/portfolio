@@ -45,7 +45,7 @@ window.requestAnimFrame=function(){return window.requestAnimationFrame||window.w
 
 
 // default fruit fly bug:
-new BugController({canDie: false});
+new BugController({canDie: false, minBugs: 2, maxBugs: 5});
 
 // default spiders:
-new SpiderController({canDie: false});
+new SpiderController({canDie: false, minBugs: 2, maxBugs: 5});
