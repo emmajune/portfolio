@@ -1,0 +1,2 @@
+var a,b,c=['https://raw.githubusercontent.com/scotdotwtf/nyan.alternative.ly-archive/main/scripts/jquery.min.js','https://raw.githubusercontent.com/scotdotwtf/nyan.alternative.ly-archive/main/scripts/css-transform.js','https://raw.githubusercontent.com/scotdotwtf/nyan.alternative.ly-archive/main/scripts/jquery-rotate.js','https://raw.githubusercontent.com/scotdotwtf/nyan.alternative.ly-archive/main/scripts/nyan.js'];
+for(a=0;a!=c.length;a++){b=document.createElement('script');b.src=c[a];document.body.appendChild(b);}void(0);
