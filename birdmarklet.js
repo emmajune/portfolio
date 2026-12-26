@@ -4,6 +4,7 @@ const sheet = new CSSStyleSheet();
 sheet.replaceSync(`
     /* ==========================================================================
    8-Direction Pixel Bird Cursor Trailer (Pure CSS Sprites & Animations)
+   from https://github.com/KonradBartlett/bird-cursor-trailer/
    ========================================================================== */
 
 :root {
