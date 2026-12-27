@@ -14,5 +14,5 @@ document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
     kursor.style.left = e.clientX - 100 + Math.random()*200 + 'px';
     kursor.style.top = e.clientY - 100 + Math.random()*200 + 'px';
-    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*110 - 55)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
+    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*120 - 60)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
 });
