@@ -21,7 +21,7 @@ sheet.replaceSync(`
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 999999999999;
+  z-index: 99999999999999;
   will-change: transform;
   /* Center the 12x12 sprite on its (x, y) anchor */
   margin-left: calc(var(--bird-px) * -6);
