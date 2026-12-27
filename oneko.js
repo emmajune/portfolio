@@ -331,7 +331,8 @@
     nekoEl.style.top = `${nekoPosY - 16}px`;
   }
 
-  setTimeout(create, 2000);
+  setTimeout(create, 1000);
+  setTimeout(create, 1200);
 
 
 
