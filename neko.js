@@ -5,7 +5,7 @@
         image-rendering: pixelated;
         pointer-events: ${this.allowBehaviorChange?"auto":"none"};
         cursor: ${this.allowBehaviorChange?"pointer":"default"};
-        z-index: 99999999998;
+        z-index: 999999999998;
         left: ${this.x}px;
         top: ${this.y}px;
         margin: 0;
