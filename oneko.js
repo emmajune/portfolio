@@ -116,7 +116,7 @@
     nekoEl.style.top = `${nekoPosY - 16}px`;
     nekoEl.style.filter = kuroNeko ? "invert(100%)" : "none";
 
-    nekoEl.style.zIndex = "9999999";
+    nekoEl.style.zIndex = "999999999999";
 
     document.body.appendChild(nekoEl);
 
