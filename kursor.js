@@ -8,6 +8,7 @@ kursor.style = `;
         opacity: .9;
         border-radius: 200px;
         z-index: 999999999;
+        filter: drop-shadow(1px 1px 0px white) drop-shadow(-1px -1px 0px white) drop-shadow(1px -1px 0px white) drop-shadow(-1px 1px 0px white);
 `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
