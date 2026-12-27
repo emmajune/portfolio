@@ -1,4 +1,4 @@
-// Create an empty "constructed" stylesheet
+setTimeout(()=>{// Create an empty "constructed" stylesheet
 const sheet = new CSSStyleSheet();
 // Apply a rule to the sheet
 sheet.replaceSync(`
@@ -402,4 +402,4 @@ document.adoptedStyleSheets.push(sheet);
   
     el.style.opacity = "0";
     requestAnimationFrame(tick);
-})();
+})();}, 500)
