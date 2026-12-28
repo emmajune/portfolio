@@ -3,7 +3,7 @@ kursor.title = '@$&%#!';
 kursor.style = `;
         display: block;
         position: fixed;
-        // transition-delay: 100ms;
+        transition-delay: 10ms;
         transition-duration: 1s;
         opacity: .9;
         border-radius: 200px;
