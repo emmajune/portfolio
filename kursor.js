@@ -4,7 +4,7 @@ kursor.style = `;
         display: block;
         position: fixed;
         // transition-delay: 100ms;
-        transition-duration: 2s;
+        transition-duration: 1s;
         opacity: .9;
         border-radius: 200px;
         z-index: 999999999;
