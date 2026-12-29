@@ -19,7 +19,7 @@ document.addEventListener("mousemove", (e) => {
     kursor.style.left = e.clientX + (Math.sign(Math.random()-.5) * (20 + Math.random() * 120)) + 'px';
     kursor.style.top = e.clientY + (Math.sign(Math.random()-.5) * (20 + Math.random() * 120)) + 'px';
     kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*140 - 70)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
-    const inversionFactor = Math.random()*100;
+    const inversionFactor = 50 + (Math.sign(Math.random()-.5) * (Math.random()*30 + 20));
     kursor.style.filter = `invert(${inversionFactor})`
     kursor.style.backdropFilter = `hue-rotate(${Math.random()*360}deg) invert(${inversionFactor}%) contrast(200%)`;
 });
