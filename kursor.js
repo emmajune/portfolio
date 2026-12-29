@@ -12,7 +12,7 @@ kursor.style = `;
 `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
-    kursor.style.left = e.clientX - 90 + Math.random()*180 + 'px';
-    kursor.style.top = e.clientY - 90 + Math.random()*180 + 'px';
-    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*120 - 60)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
+    kursor.style.left = e.clientX - 120 + Math.random()*240 + 'px';
+    kursor.style.top = e.clientY - 120 + Math.random()*240 + 'px';
+    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*140 - 70)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
 });
