@@ -283,8 +283,8 @@
       return;
     }
 
-    const diffX = nekoPosX - mousePosX + 30;
-    const diffY = nekoPosY - mousePosY + 30;
+    const diffX = nekoPosX - mousePosX + 40;
+    const diffY = nekoPosY - mousePosY + 40;
     const distance = Math.sqrt(diffX ** 2 + diffY ** 2);
 
     // Cat has to sleep on top of the progress bar
