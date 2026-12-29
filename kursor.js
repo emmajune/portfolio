@@ -4,7 +4,7 @@ kursor.style = `;
         display: block;
         position: fixed;
         transition-delay: 10ms;
-        transition-duration: .5s;
+        transition-duration: .7s;
         opacity: .9;
         border-radius: 200px;
         z-index: 999999999;
@@ -16,5 +16,5 @@ document.addEventListener("mousemove", (e) => {
     kursor.style.left = e.clientX + (Math.sign(Math.random()-.5) * (20 + Math.random() * 120)) + 'px';
     kursor.style.top = e.clientY + (Math.sign(Math.random()-.5) * (20 + Math.random() * 120)) + 'px';
     kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*140 - 70)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
-    kursor.style.backdropFilter = `hue-rotate(${Math.random()*360}deg) blur(${Math.random()*3}px)`;
+    kursor.style.backdropFilter = `hue-rotate(${Math.random()*360}deg) invert(${Math.random()*100}%)`;
 });
