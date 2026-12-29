@@ -116,7 +116,7 @@
     nekoEl.style.top = `${nekoPosY - 16}px`;
     nekoEl.style.filter = kuroNeko ? "invert(100%)" : "none";
 
-    nekoEl.style.zIndex = "99999999956";
+    nekoEl.style.zIndex = "999999999956";
 
     document.body.appendChild(nekoEl);
 
@@ -283,8 +283,8 @@
       return;
     }
 
-    const diffX = nekoPosX - mousePosX;
-    const diffY = nekoPosY - mousePosY;
+    const diffX = nekoPosX - mousePosX + 30;
+    const diffY = nekoPosY - mousePosY + 30;
     const distance = Math.sqrt(diffX ** 2 + diffY ** 2);
 
     // Cat has to sleep on top of the progress bar
