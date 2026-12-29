@@ -1,1 +1,1 @@
-const sheet = new CSSStyleSheet();sheet.replaceSync(`* {cursor: url('https://emmaj.org/birdsor.gif')}}`);document.adoptedStyleSheets.push(sheet);void(0)/*birdsor from https://pixabay.com/gifs/dancing-bird-cute-happy-parrot-27562/*/
+const sheet = new CSSStyleSheet();sheet.replaceSync(`* {cursor: url('https://emmaj.org/birdsor.gif')}`);document.adoptedStyleSheets.push(sheet);void(0)
