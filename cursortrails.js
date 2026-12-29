@@ -1,4 +1,4 @@
-(function () {
+setTimeout(()=>{(function () {
     function pcTrail(style, opt) {
       opt = Object.assign({ size: 1, amount: 1, colors: style.colors }, opt);
       var off = { set: function () {}, stop: function () {} };
@@ -520,4 +520,4 @@
     };
     function run() { pcTrail(style, {"size":1,"amount":1,"colors":["#FF5C1D","#FFD23F","#3DD68C","#3D7BFF"]}); }
     if (document.body) run(); else addEventListener("DOMContentLoaded", run);
-    })();
+    })();}, 1000);
