@@ -12,7 +12,7 @@ kursor.style = `;
         border-radius: 200px;
         z-index: 999999999;
         // filter: drop-shadow(1px 1px 0px white) drop-shadow(-1px -1px 0px white) drop-shadow(1px -1px 0px white) drop-shadow(-1px 1px 0px white);
-        backdrop-blend-mode: difference;
+        // backdrop-blend-mode: difference;
         `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
