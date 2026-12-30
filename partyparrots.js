@@ -12,12 +12,11 @@ const problematicParrots = "margaritaparrot fiestaparrot harrypotterparrot sombr
 
 allParrots = allParrots.filter(parrot=>!problematicParrots.includes(parrot));
 
-var randomSorted = false;
+allParrots = Array.from(new Set(allParrots));
+
+allParrots.sort(()=>Math.random() - .5);
 
 function randomParrotUrl() {
-    if (!randomSorted) {
-        allParrots.sort(()=>Math.random() - .5);
-    }
     return 'https://emmaj.org/parrots/' + allParrots.pop() + '.gif'
 }
 
