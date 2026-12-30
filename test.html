@@ -3,44 +3,23 @@
     <head>
         <style>
 
-            body {
-                width: 100vw;
-                height: 100vh;
-                margin: 0;
-                padding: 0;
-            }
-
-            .overlay {
-                --hole-width: 240px;
-                --hole-height: 120px;
-
-                width: 500px;
-                height: 500px;
-                background-color: red;
-
-                clip-path: polygon(
-                    evenodd,
-                    0 0,
-                    100% 0,
-                    100% 100%,
-                    0 100%,
-                    calc(50% - var(--hole-width) / 2)
-                    calc(50% - var(--hole-height) / 2),
-                    calc(50% + var(--hole-width) / 2)
-                    calc(50% - var(--hole-height) / 2),
-                    calc(50% + var(--hole-width) / 2)
-                    calc(50% + var(--hole-height) / 2),
-                    calc(50% - var(--hole-width) / 2)
-                    calc(50% + var(--hole-height) / 2)
-                );
-
-
-            }
-            
+                 
 
         </style>
     </head>
     <body>
-        <div class = "overlay"></div>
+        <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.2.0/dist/confetti.min.js"></script>
+        <script>
+            window.addEventListener("click", (event) => {
+    confetti({
+        count: 1000,			// Number of particles
+        size: .5,			// Size of the particles
+        velocity: 200,		// Initial particle velocity
+        // fade: true,	
+         position: { x: event.clientX, y: event.clientY } 
+        });
+        
+});
+        </script>
     </body>
 </html>
