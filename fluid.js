@@ -7,7 +7,7 @@ document.body.appendChild(canvas);
 
 WebGLFluid(canvas, {
   TRIGGER: 'hover',
-  IMMEDIATE: true,
+  IMMEDIATE: false,
   AUTO: false,
   INTERVAL: 3000,
   SIM_RESOLUTION: 128,
@@ -15,7 +15,7 @@ WebGLFluid(canvas, {
   CAPTURE_RESOLUTION: 512,
   DENSITY_DISSIPATION: 1,
   VELOCITY_DISSIPATION: 0.3,
-  PRESSURE: .1,
+  PRESSURE: .8,
   PRESSURE_ITERATIONS: 80,
   CURL: 30,
   SPLAT_RADIUS: 0.05,
