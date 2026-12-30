@@ -16,7 +16,7 @@ allParrots = Array.from(new Set(allParrots));
 
 allParrots.sort(()=>Math.random() - .5);
 
-function randomParrotUrl() {
+function getParrotUrl() {
     return 'https://emmaj.org/parrots/' + allParrots.pop() + '.gif'
 }
 
@@ -31,86 +31,6 @@ stylesheet.replaceSync(`
     background-size: 100% auto;
     z-index: 999999;
   }
-
-  .parrot-1 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-2 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-3 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-4 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-5 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-6 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-7 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-8 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-9 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-10 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-11 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-12 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-13 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-14 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-15 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-16 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-17 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-18 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-19 {
-    background-image: url('${randomParrotUrl()}');
-  }
-
-  .parrot-20 {
-    background-image: url('${randomParrotUrl()}');
-  }
 `)
 
 document.adoptedStyleSheets.push(stylesheet);
@@ -119,9 +39,9 @@ const PARROTS = 25,
       SIZE = 30,
       SPACING = 4,
       DIAMETER = 30,
-      ROTATION = 0.1,
-      SPEED = 0.3,
-      OFFSET = 20;
+      ROTATION = 0.03,
+      SPEED = .7,
+      OFFSET = 0;
 
 let parrots = [],
     a = Math.round(SIZE * DIAMETER * 0.208333),
@@ -143,7 +63,8 @@ function Parrot(i) {
   this.Y = 0;
   this.div = document.createElement('div');
   this.div.id = 'parrot-' + i;
-  this.div.className = 'parrot-' + getRandom(1,20);
+  this.div.className = 'parrot';
+  this.div.style.backgroundImage = `url('${getParrotUrl()}')`
   document.body.appendChild(this.div);
   console.log(this.div);
 };
