@@ -2,7 +2,7 @@
 
 
 var canvas = document.createElement('canvas');
-canvas.style = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999999999999999999999999999999999999; filter: drop-shadow(2px 2px 2px black)'
+canvas.style = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999; filter: drop-shadow(2px 2px 2px black)'
 document.body.appendChild(canvas);
 
 WebGLFluid(canvas, {
