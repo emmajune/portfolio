@@ -35,7 +35,7 @@ stylesheet.replaceSync(`
 
 document.adoptedStyleSheets.push(stylesheet);
 
-const PARROTS = 25,
+const PARROTS = 150,
       SIZE = 30,
       SPACING = 4,
       DIAMETER = 30,
