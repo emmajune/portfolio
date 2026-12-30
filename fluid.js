@@ -2,12 +2,12 @@
 
 
 var canvas = document.createElement('canvas');
-canvas.style = 'position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999999999999999999999999999999999999;'
+canvas.style = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999999999999999999999999999999999999; filter: drop-shadow(2px 2px 2px black)'
 document.body.appendChild(canvas);
 
 WebGLFluid(canvas, {
   TRIGGER: 'hover',
-  IMMEDIATE: false,
+  IMMEDIATE: true,
   AUTO: false,
   INTERVAL: 3000,
   SIM_RESOLUTION: 128,
@@ -15,11 +15,11 @@ WebGLFluid(canvas, {
   CAPTURE_RESOLUTION: 512,
   DENSITY_DISSIPATION: 1,
   VELOCITY_DISSIPATION: 0.3,
-  PRESSURE: .8,
-  PRESSURE_ITERATIONS: 80,
+  PRESSURE: 0.8,
+  PRESSURE_ITERATIONS: 20,
   CURL: 30,
-  SPLAT_RADIUS: 0.05,
-  SPLAT_FORCE: 100000,
+  SPLAT_RADIUS: 0.1,
+  SPLAT_FORCE: 60000,
   SPLAT_COUNT: Number.parseInt(Math.random() * 20) + 5,
   SPLAT_COLOR: undefined,
   SHADING: true,
@@ -34,7 +34,7 @@ WebGLFluid(canvas, {
   BLOOM_INTENSITY: 0.8,
   BLOOM_THRESHOLD: 0.6,
   BLOOM_SOFT_KNEE: 0.7,
-  SUNRAYS: true,
+  SUNRAYS: false,
   SUNRAYS_RESOLUTION: 196,
   SUNRAYS_WEIGHT: 1.0,
 })
