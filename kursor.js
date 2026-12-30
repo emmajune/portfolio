@@ -10,7 +10,7 @@ kursor.style = `;
         transition-duration: .7s;
         opacity: .9;
         border-radius: 200px;
-        z-index: 999999999;
+        z-index: 9999999999999999999999999999;
         // filter: drop-shadow(1px 1px 0px white) drop-shadow(-1px -1px 0px white) drop-shadow(1px -1px 0px white) drop-shadow(-1px 1px 0px white);
         mix-blend-mode: hard-light;
         backdrop-filter: hue-rotate(180deg);
