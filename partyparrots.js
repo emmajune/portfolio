@@ -39,8 +39,8 @@ const PARROTS = 25,
       SIZE = 30,
       SPACING = 4,
       DIAMETER = 30,
-      ROTATION = 0.03,
-      SPEED = .7,
+      ROTATION = 0.1,
+      SPEED = .5,
       OFFSET = 0;
 
 let parrots = [],
@@ -111,7 +111,3 @@ function draw() {
 }
 
 draw();
-
-
-`
-`
