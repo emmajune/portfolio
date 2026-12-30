@@ -13,7 +13,7 @@ const problematicParrots = "margaritaparrot fiestaparrot harrypotterparrot sombr
 allParrots = allParrots.filter(parrot=>!problematicParrots.includes(parrot));
 
 function randomParrotUrl() {
-    return 'parrots/' + allParrots[Math.round(Math.random() * (allParrots.length - 1))] + '.gif'
+    return 'https://emmaj.org/parrots/' + allParrots[Math.round(Math.random() * (allParrots.length - 1))] + '.gif'
 }
 
 const stylesheet = new CSSStyleSheet();
