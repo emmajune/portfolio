@@ -24,7 +24,7 @@ const stylesheet = new CSSStyleSheet();
 
 stylesheet.replaceSync(`
   [class*='parrot'] {
-    position: absolute;
+    position: fixed;
     height: 35px; 
     width: 35px;
     background-repeat: no-repeat;
@@ -87,8 +87,8 @@ function makeCircle() {
 }
 
 addEventListener("mousemove", function(e) {
-  mouse.x = e.pageX;
-  mouse.y = e.pageY;
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
 });
 
 function getRandom(min, max) {

@@ -2,37 +2,45 @@
 <html>
     <head>
         <style>
+
             body {
-                margin: 0;
-                padding: 0;
                 width: 100vw;
                 height: 100vh;
-                background-color: blanchedalmond;
+                margin: 0;
+                padding: 0;
             }
-            * {cursor: url('https://emmaj.org/birdsor.gif')}
+
+            .overlay {
+                --hole-width: 240px;
+                --hole-height: 120px;
+
+                width: 500px;
+                height: 500px;
+                background-color: red;
+
+                clip-path: polygon(
+                    evenodd,
+                    0 0,
+                    100% 0,
+                    100% 100%,
+                    0 100%,
+                    calc(50% - var(--hole-width) / 2)
+                    calc(50% - var(--hole-height) / 2),
+                    calc(50% + var(--hole-width) / 2)
+                    calc(50% - var(--hole-height) / 2),
+                    calc(50% + var(--hole-width) / 2)
+                    calc(50% + var(--hole-height) / 2),
+                    calc(50% - var(--hole-width) / 2)
+                    calc(50% + var(--hole-height) / 2)
+                );
+
+
+            }
             
 
         </style>
     </head>
     <body>
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a eros pretium, pretium dui sit amet, facilisis diam. In eleifend lacus et urna tincidunt sodales. Vestibulum id lectus ex. Morbi tellus est, finibus at pharetra nec, ultricies vitae sapien. Nulla semper id est ut tincidunt. Donec venenatis tempus efficitur. Nunc nisi nunc, tincidunt ut bibendum et, feugiat ut ligula. Phasellus laoreet, nunc sit amet ornare hendrerit, tortor orci scelerisque nunc, eget elementum leo sem vitae enim. Sed semper ante nisi, ac sagittis dui dictum non. Pellentesque dui ante, semper ut pharetra quis, lobortis vitae nibh. Nullam convallis, libero eu lobortis vehicula, orci lacus mattis enim, sit amet pellentesque enim augue nec libero. Nam commodo quam nec enim finibus, vel fringilla felis mattis. Nulla pretium mi at erat semper, vitae sodales sem iaculis. Vivamus porta rutrum purus, vitae feugiat urna posuere at.
-
-Sed quis sodales nunc, ut convallis eros. Aenean nec diam egestas, condimentum metus ac, convallis diam. Integer luctus fermentum leo ac aliquet. Quisque efficitur eget erat eget rutrum. Cras condimentum dignissim lobortis. Ut vitae metus eu odio faucibus rhoncus nec sit amet diam. Fusce convallis tempor felis non dictum. Pellentesque tempus pellentesque facilisis. Nulla condimentum diam sed arcu imperdiet sagittis. Donec eget facilisis tortor. Duis tempor nisi at lacus pulvinar, at vehicula nulla varius. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Quisque non facilisis enim. Phasellus a odio metus.
-
-Pellentesque feugiat, tellus sit amet sollicitudin tempus, diam nisl pharetra lectus, in dictum ligula diam vitae nibh. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nam finibus ante a luctus mattis. Donec pulvinar felis quis fringilla auctor. Nam urna libero, tempor sed odio semper, volutpat sagittis erat. Sed fermentum ligula vitae diam rhoncus, quis egestas felis scelerisque. Nunc vitae nibh id velit venenatis auctor id a ex. Morbi sodales turpis et arcu fringilla laoreet.
-
-Maecenas commodo, purus eget auctor mattis, erat justo porttitor lacus, quis consequat velit nunc sed lectus. Fusce sollicitudin, dui ac eleifend bibendum, ante elit bibendum nisi, id auctor eros nibh a mauris. Duis lobortis nisi efficitur lacus efficitur, ac sagittis risus sagittis. Curabitur vel sem turpis. Mauris posuere orci vitae arcu euismod, in pharetra diam cursus. Praesent lacinia, dui eu elementum tristique, leo mauris scelerisque velit, ac porttitor ex mi sed urna. Etiam neque elit, porta et dignissim vel, tristique pulvinar tortor. Curabitur ornare ante nec mi tristique aliquam. In a nunc ut erat finibus feugiat nec quis nibh. Vivamus porta pulvinar nibh ut aliquet. Maecenas at lacinia elit, nec cursus mi. Curabitur a quam id odio pellentesque suscipit. Aenean posuere nec dui vel semper.
-
-Aenean eget magna tempor, dapibus turpis quis, elementum leo. Vestibulum dapibus sem in justo ornare, sit amet convallis arcu pellentesque. Nunc nec commodo enim, nec imperdiet purus. Duis cursus laoreet nunc, faucibus ultrices diam efficitur eu. Aliquam eget quam ac libero fermentum rutrum. Vestibulum dictum ipsum ut velit placerat, in varius lorem bibendum. Pellentesque et ex vitae ante feugiat accumsan et sit amet ligula. Vestibulum sed finibus turpis, faucibus ultrices orci. Cras eu euismod est. Proin semper pellentesque mi, ut finibus felis. Ut sit amet felis at libero facilisis fermentum quis eu elit. Cras eget eros nec nulla rhoncus accumsan. Donec sed ultrices ipsum. In condimentum massa nec metus accumsan, quis cursus ipsum gravida. Morbi mollis feugiat velit, sit amet auctor lorem sodales eu. Etiam dignissim blandit enim, sed rutrum nisi tincidunt vitae. 
-
-    <script>
-
-
-// const sheet = new CSSStyleSheet();sheet.replaceSync(`* {cursor: url('https://emmaj.org/birdsor.gif')}`);document.adoptedStyleSheets.push(sheet);void(0);
-//https: //pixabay.com/gifs/dancing-bird-cute-happy-parrot-27562/
-
-        
-    </script>
+        <div class = "overlay"></div>
     </body>
 </html>
