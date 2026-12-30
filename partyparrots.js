@@ -40,8 +40,8 @@ const PARROTS = 25,
       SPACING = 4,
       DIAMETER = 30,
       ROTATION = 0.1,
-      SPEED = .5,
-      OFFSET = 0;
+      SPEED = 0.3,
+      OFFSET = 20;
 
 let parrots = [],
     a = Math.round(SIZE * DIAMETER * 0.208333),
