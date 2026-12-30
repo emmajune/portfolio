@@ -39,9 +39,9 @@ const PARROTS = 25,
       SIZE = 30,
       SPACING = 4,
       DIAMETER = 30,
-      ROTATION = 0.1,
-      SPEED = 0.3,
-      OFFSET = 20;
+      ROTATION = 0.03,
+      SPEED = .7,
+      OFFSET = 0;
 
 let parrots = [],
     a = Math.round(SIZE * DIAMETER * 0.208333),
