@@ -15,6 +15,7 @@ stylesheet.replaceSync(`
     width: 35px;
     background-repeat: no-repeat;
     background-size: 100% auto;
+    z-index: 999999;
   }
 
   .parrot-1 {
