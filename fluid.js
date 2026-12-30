@@ -2,7 +2,7 @@
 
 
 var canvas = document.createElement('canvas');
-canvas.style = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; filter: drop-shadow(2px 2px 2px black)'
+canvas.style = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; filter: drop-shadow(2px 2px 2px black) invert(100%)'
 document.body.appendChild(canvas);
  
 WebGLFluid(canvas, {
@@ -13,13 +13,13 @@ WebGLFluid(canvas, {
     SIM_RESOLUTION: 128,
     DYE_RESOLUTION: 1024,
     CAPTURE_RESOLUTION: 512,
-    DENSITY_DISSIPATION: 1,
+    DENSITY_DISSIPATION: 2,
     VELOCITY_DISSIPATION: 0.3,
-    PRESSURE: 0.8,
-    PRESSURE_ITERATIONS: 20,
-    CURL: 30,
-    SPLAT_RADIUS: 0.35,
-    SPLAT_FORCE: 6000,
+    PRESSURE: 0,
+    PRESSURE_ITERATIONS: 80,
+    CURL: 35,
+    SPLAT_RADIUS: 0.1,
+    SPLAT_FORCE: 60000,
     SPLAT_COUNT: Number.parseInt(Math.random() * 20) + 5,
     SPLAT_COLOR: undefined,
     SHADING: true,
@@ -34,7 +34,7 @@ WebGLFluid(canvas, {
     BLOOM_INTENSITY: 0.8,
     BLOOM_THRESHOLD: 0.6,
     BLOOM_SOFT_KNEE: 0.7,
-    SUNRAYS: false,
+    SUNRAYS: true,
     SUNRAYS_RESOLUTION: 196,
     SUNRAYS_WEIGHT: 1.0,
 })
