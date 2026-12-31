@@ -14,7 +14,7 @@ kursor.style = `;
         // filter: drop-shadow(1px 1px 0px white) drop-shadow(-1px -1px 0px white) drop-shadow(1px -1px 0px white) drop-shadow(-1px 1px 0px white);
         mix-blend-mode: hard-light;
         backdrop-filter: hue-rotate(180deg);
-        opacity: .8;
+        opacity: .6;
         `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
