@@ -12,9 +12,9 @@ kursor.style = `;
         border-radius: 200px;
         z-index: 9999999999999999999999999999;
         // filter: drop-shadow(1px 1px 0px white) drop-shadow(-1px -1px 0px white) drop-shadow(1px -1px 0px white) drop-shadow(-1px 1px 0px white);
-        mix-blend-mode: color-burn;
+        mix-blend-mode: hard-light;
         backdrop-filter: hue-rotate(180deg);
-        opacity: .6;
+        opacity: .7;
         `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
