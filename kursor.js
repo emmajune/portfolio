@@ -11,12 +11,14 @@ kursor.style = `;
         opacity: .9;
         border-radius: 200px;
         z-index: 9999999999999999999999999999;
-        backdrop-filter: hue-rotate(180deg) invert(100%) blur(1px);
-        mix-blend-mode: difference;
         `;
 document.body.appendChild(kursor);
 document.addEventListener("mousemove", (e) => {
     kursor.style.left = e.clientX + (Math.sign(Math.random()-.5) * (60 + Math.random() * 120)) + 'px';
     kursor.style.top = e.clientY + (Math.sign(Math.random()-.5) * (60 + Math.random() * 120)) + 'px';
-    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*140 - 70)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
+    kursor.style.transform = `skew(${Math.sign(Math.random()-.5)*(Math.random()*120 - 60)}deg) rotate(${Math.random()*360}deg) rotateX(${(Math.random()>.5)?0:180}deg) rotateY(${(Math.random()>.5)?0:180}deg) `;
+  kursor.style.backdropFilter = `hue-rotate(${Math.random()*360}deg) blur(${Math.random()*2}px)`;
+  kursor.style.borderRadius = `${Math.random()*200}px ${Math.random()*200}px`;
+  kursor.style.filter = `hue-rotate(${Math.random()*360}deg) blur(${Math.random()}px)`
+  kursor.style.mixBlendMode = (Math.random() > .5) ? 'unset' : 'difference';
 });
