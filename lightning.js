@@ -8,7 +8,8 @@ canvas.style = `position: fixed;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 999999999999999999;`
+    z-index: 999999999999999999;
+    pointer-events: none;`
 document.body.appendChild(canvas);
 const ctx = canvas.getContext('2d');
 const instruction = document.getElementById('instruction');
@@ -110,8 +111,8 @@ function lightningStrike(x, y) {
                     // ctx.fillStyle = `rgba(173, 216, 230, ${opacity * 0.4})`;
                     // ctx.fillRect(0, 0, canvas.width, canvas.height);
                 }
-            }, 100);
-        }, i * 100);
+            }, 400);
+        }, i * 80);
     }
 }
 
